@@ -10,6 +10,8 @@ interface ProjectFiltersProps {
 
 const CATEGORIES = [
   { id: 'all', label: 'All Projects' },
+  { id: 'MLOps Engineer', label: 'MLOps Engineer' },
+  { id: 'Data Engineering', label: 'Data Engineering' },
   { id: 'AI Engineer', label: 'AI Engineer' },
   { id: 'Software Engineer', label: 'Software Engineer' },
   { id: 'DevOps Engineer', label: 'DevOps Engineer' },
@@ -34,7 +36,7 @@ export default function ProjectFilters({
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => onCategoryChange(category.id)}
-              className={`filter-button px-4 py-2 rounded-lg font-medium text-sm transition-all focus-visible ${
+              className={`filter-button px-4 py-2 rounded-lg font-medium text-sm transition-all focus-ring ${
                 selectedCategory === category.id
                   ? 'bg-white text-black border-2 border-white'
                   : 'bg-gray-800 text-white border-2 border-gray-700 hover:border-gray-600'
@@ -92,7 +94,7 @@ export default function ProjectFilters({
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => onTechnologyChange(tech)}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors focus-visible ${
+              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors focus-ring ${
                 technologyFilter.toLowerCase() === tech.toLowerCase()
                   ? 'bg-white text-black'
                   : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-white'

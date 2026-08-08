@@ -2,31 +2,48 @@ import { motion } from 'framer-motion';
 import { Mail, Linkedin, Github, MapPin, Download, FileText } from 'lucide-react';
 import { useState } from 'react';
 
-export default function Contact() {
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'success' | 'error'>('idle');
+type CvVariant = 'mlops' | 'ai';
 
-  const handleDownloadCV = async () => {
-    setIsDownloading(true);
-    
+const CV_FILES: Record<CvVariant, { file: string; filename: string; label: string }> = {
+  mlops: {
+    file: '/mlops-engineer-resume.pdf',
+    filename: 'Selma_Bettaieb_MLOps_Engineer_Resume.pdf',
+    label: 'MLOps Engineer CV',
+  },
+  ai: {
+    file: '/ai-engineer-resume.pdf',
+    filename: 'Selma_Bettaieb_AI_Engineer_Resume.pdf',
+    label: 'AI Engineer CV',
+  },
+};
+
+export default function Contact() {
+  const [downloading, setDownloading] = useState<CvVariant | null>(null);
+  const [downloadStatus, setDownloadStatus] = useState<{ variant: CvVariant; status: 'success' | 'error' } | null>(null);
+
+  const handleDownloadCV = async (variant: CvVariant) => {
+    setDownloading(variant);
+    setDownloadStatus(null);
+
     // Download CV with success animation
     try {
       await new Promise(resolve => setTimeout(resolve, 800)); // Brief loading for UX
-      
+
       // Create and trigger download
+      const { file, filename } = CV_FILES[variant];
       const link = document.createElement('a');
-      link.href = '/resume.pdf';
-      link.download = 'Selma_Bettaieb_Resume.pdf';
+      link.href = file;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      
-      setDownloadStatus('success');
+
+      setDownloadStatus({ variant, status: 'success' });
     } catch {
-      setDownloadStatus('error');
+      setDownloadStatus({ variant, status: 'error' });
     } finally {
-      setIsDownloading(false);
-      setTimeout(() => setDownloadStatus('idle'), 4000);
+      setDownloading(null);
+      setTimeout(() => setDownloadStatus(null), 4000);
     }
   };
 
@@ -34,8 +51,8 @@ export default function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'bettaiebselma@fss.u-sfax.tn',
-      href: 'mailto:bettaiebselma@fss.u-sfax.tn',
+      value: 'sbettaie56@gmail.com',
+      href: 'mailto:sbettaie56@gmail.com',
       color: 'text-blue-600 hover:text-blue-700'
     },
     {
@@ -111,9 +128,10 @@ export default function Contact() {
               <div className="card surface-subtle p-8">
                 <h3 className="text-heading-md mb-6 text-gray-900">Get In Touch</h3>
                 <p className="text-body leading-relaxed mb-8">
-                  I&apos;m currently open to full-time opportunities in AI Engineering, 
-                  Full-Stack Development, and DevOps roles. I&apos;m particularly interested 
-                  in positions where I can apply machine learning to solve real-world problems.
+                  I&apos;m currently open to full-time opportunities in MLOps Engineering,
+                  with Applied AI and full-stack development as supporting strengths. I&apos;m
+                  particularly interested in roles where I can build and operate the
+                  infrastructure AI systems run on.
                 </p>
 
                 <div className="space-y-6">
@@ -179,67 +197,76 @@ export default function Contact() {
                   >
                     <FileText className="w-10 h-10 text-white" />
                   </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Download My Resume</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Download My CV</h3>
                   <p className="text-gray-600 mb-6 max-w-md mx-auto">
-                    Get my complete background in AI Engineering, Full-Stack Development & DevOps. 
-                    Ready for immediate opportunities!
+                    Same experience, different emphasis — pick the CV that matches the role
+                    you&apos;re looking to fill.
                   </p>
-                  
+
                   <div className="flex flex-wrap justify-center gap-2 mb-8 text-xs">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-medium">AI Engineer</span>
+                    <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-medium">MLOps Engineer</span>
+                    <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full font-medium">Applied AI</span>
                     <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full font-medium">Full-Stack Dev</span>
-                    <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full font-medium">DevOps</span>
                     <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full font-medium">Global Experience</span>
                   </div>
                 </div>
-                
-                <div className="space-y-6">
-                  <motion.button
-                    onClick={handleDownloadCV}
-                    disabled={isDownloading}
-                    whileHover={{ scale: isDownloading ? 1 : 1.02 }}
-                    whileTap={{ scale: isDownloading ? 1 : 0.98 }}
-                    className={`w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-lg transition-all focus-ring shadow-lg hover:shadow-xl ${
-                      isDownloading
-                        ? 'bg-blue-400 text-white cursor-not-allowed'
-                        : downloadStatus === 'success'
-                        ? 'bg-green-500 text-white scale-105'
-                        : downloadStatus === 'error'
-                        ? 'bg-red-500 text-white'
-                        : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 hover:scale-105'
-                    }`}
-                  >
-                    {isDownloading ? (
-                      <>
-                        <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                        Preparing Download...
-                      </>
-                    ) : downloadStatus === 'success' ? (
-                      <>
-                        <motion.div 
-                          initial={{ scale: 0 }} 
-                          animate={{ scale: 1, rotate: 360 }}
-                          transition={{ duration: 0.5 }}
-                          className="w-6 h-6 text-white"
-                        >
-                          ✓
-                        </motion.div>
-                        Downloaded! 
-                      </>
-                    ) : downloadStatus === 'error' ? (
-                      <>
-                        <div className="w-6 h-6 text-white">✗</div>
-                        Download Failed
-                      </>
-                    ) : (
-                      <>
-                        <Download className="w-6 h-6" />
-                        Download Resume (PDF)
-                      </>
-                    )}
-                  </motion.button>
 
-                  {downloadStatus === 'success' && (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {(Object.keys(CV_FILES) as CvVariant[]).map((variant) => {
+                      const isDownloading = downloading === variant;
+                      const status = downloadStatus?.variant === variant ? downloadStatus.status : null;
+                      return (
+                        <motion.button
+                          key={variant}
+                          onClick={() => handleDownloadCV(variant)}
+                          disabled={isDownloading}
+                          whileHover={{ scale: isDownloading ? 1 : 1.02 }}
+                          whileTap={{ scale: isDownloading ? 1 : 0.98 }}
+                          className={`flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold text-base transition-all focus-ring shadow-lg hover:shadow-xl ${
+                            isDownloading
+                              ? 'bg-blue-400 text-white cursor-not-allowed'
+                              : status === 'success'
+                              ? 'bg-green-500 text-white scale-105'
+                              : status === 'error'
+                              ? 'bg-red-500 text-white'
+                              : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 hover:scale-105'
+                          }`}
+                        >
+                          {isDownloading ? (
+                            <>
+                              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                              Preparing...
+                            </>
+                          ) : status === 'success' ? (
+                            <>
+                              <motion.div
+                                initial={{ scale: 0 }}
+                                animate={{ scale: 1, rotate: 360 }}
+                                transition={{ duration: 0.5 }}
+                                className="w-5 h-5 text-white"
+                              >
+                                ✓
+                              </motion.div>
+                              Downloaded!
+                            </>
+                          ) : status === 'error' ? (
+                            <>
+                              <div className="w-5 h-5 text-white">✗</div>
+                              Failed
+                            </>
+                          ) : (
+                            <>
+                              <Download className="w-5 h-5" />
+                              {CV_FILES[variant].label}
+                            </>
+                          )}
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+
+                  {downloadStatus?.status === 'success' && (
                     <motion.div
                       initial={{ opacity: 0, y: 10, scale: 0.9 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -253,7 +280,7 @@ export default function Contact() {
                         📄✨
                       </motion.div>
                       <p className="text-green-700 font-bold text-lg mb-2">
-                        Resume Downloaded Successfully!
+                        {CV_FILES[downloadStatus.variant].label} Downloaded!
                       </p>
                       <p className="text-green-600">
                         Thanks for your interest! Feel free to reach out via email or LinkedIn.
@@ -261,14 +288,14 @@ export default function Contact() {
                     </motion.div>
                   )}
 
-                  {downloadStatus === 'error' && (
+                  {downloadStatus?.status === 'error' && (
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="text-red-600 text-center bg-red-50 border border-red-200 rounded-xl p-4"
                     >
                       <p className="font-medium mb-1">Download failed!</p>
-                      <p className="text-sm">Please try again or email me directly for my resume.</p>
+                      <p className="text-sm">Please try again or email me directly for my CV.</p>
                     </motion.div>
                   )}
                 </div>

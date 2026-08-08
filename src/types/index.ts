@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   description: string;
   fullDescription: string;
-  category: 'Software Engineer' | 'Computer Science Engineer' | 'AI Engineer' | 'DevOps Engineer';
+  category: 'Software Engineer' | 'Computer Science Engineer' | 'AI Engineer' | 'DevOps Engineer' | 'MLOps Engineer' | 'Data Engineering';
   techStack: string[];
   githubUrl?: string;
   demoUrl?: string;
@@ -35,6 +35,7 @@ export interface Experience {
   projects: string[];
   status: 'completed' | 'upcoming';
   year: string;
+  videoUrl?: string;
 }
 
 export interface SkillCategory {

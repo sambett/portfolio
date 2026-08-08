@@ -96,7 +96,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 
               <button
                 onClick={onClose}
-                className="p-2 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-gray-800 focus-visible"
+                className="p-2 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-gray-800 focus-ring"
                 aria-label="Close project details"
               >
                 <X className="w-6 h-6" />
@@ -156,7 +156,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => handleLinkClick(project.githubUrl!)}
-                      className="flex items-center justify-center gap-2 px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors font-medium focus-visible"
+                      className="flex items-center justify-center gap-2 px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors font-medium focus-ring"
                     >
                       <Github className="w-5 h-5" />
                       View Source Code
@@ -167,7 +167,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => handleLinkClick(project.demoUrl!)}
-                      className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors font-medium focus-visible"
+                      className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors font-medium focus-ring"
                     >
                       <ExternalLink className="w-5 h-5" />
                       View Live Demo

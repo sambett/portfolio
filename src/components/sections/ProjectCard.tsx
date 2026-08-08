@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, Star } from 'lucide-react';
 import { Project } from '../../types';
+import TechBadge from '../ui/TechBadge';
+import { EASE_OUT } from '../../hooks/useAnimations';
 
 interface ProjectCardProps {
   project: Project;
@@ -22,10 +24,11 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.5, delay: Math.min(index, 5) * 0.08, ease: EASE_OUT }}
       onClick={handleCardClick}
-      className="project-card bg-gray-900 rounded-xl p-6 cursor-pointer border border-gray-800 hover:border-gray-600 group"
+      className="project-card h-full flex flex-col bg-gray-900 rounded-xl p-6 cursor-pointer border border-gray-800 hover:border-gray-600 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -59,7 +62,7 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={(e) => handleLinkClick(e, project.githubUrl!)}
-              className="p-2 text-gray-400 hover:text-white transition-colors focus-visible"
+              className="p-2 text-gray-400 hover:text-white transition-colors focus-ring"
               aria-label={`View ${project.title} on GitHub`}
             >
               <Github className="w-5 h-5" />
@@ -70,7 +73,7 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={(e) => handleLinkClick(e, project.demoUrl!)}
-              className="p-2 text-gray-400 hover:text-white transition-colors focus-visible"
+              className="p-2 text-gray-400 hover:text-white transition-colors focus-ring"
               aria-label={`View ${project.title} live demo`}
             >
               <ExternalLink className="w-5 h-5" />
@@ -87,17 +90,13 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
       {/* Tech Stack */}
       <div className="flex flex-wrap gap-2 mb-4">
         {project.techStack.slice(0, 6).map((tech) => (
-          <span
-            key={tech}
-            className="px-2 py-1 bg-gray-800 text-gray-300 text-xs rounded font-medium"
-          >
-            {tech}
-          </span>
+          <TechBadge key={tech} label={tech} />
         ))}
         {project.techStack.length > 6 && (
-          <span className="px-2 py-1 bg-gray-700 text-gray-400 text-xs rounded font-medium">
-            +{project.techStack.length - 6} more
-          </span>
+          <TechBadge
+            label={`+${project.techStack.length - 6} more`}
+            className="bg-gray-700 text-gray-400"
+          />
         )}
       </div>
 
@@ -116,7 +115,7 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
       )}
 
       {/* Click indicator */}
-      <div className="mt-4 pt-4 border-t border-gray-800">
+      <div className="mt-auto pt-4 border-t border-gray-800">
         <p className="text-xs text-gray-500 text-center opacity-70 group-hover:opacity-100 transition-opacity">
           Click to view full details →
         </p>

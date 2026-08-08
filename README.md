@@ -22,18 +22,19 @@ A modern, responsive portfolio website built with Next.js, TypeScript, and Tailw
 6. **Contact Section** - Contact information and social links
 
 ### 📊 Data Structure:
-- **Projects** (`/src/data/projects.json`) - 11 detailed projects including:
+- **Projects** (`/src/data/projects.json`) - 13 detailed projects, flagship-first, including:
+  - 🏗️ AI Workbench as a Service - governed Kubernetes platform for self-service GPU research (thesis project)
+  - 📊 Spotify Listening Analytics - Spark/Delta Lake medallion data pipeline
   - 🏆 Award-winning NeuroRAG medical AI system
   - 🏢 DocConnect university management platform
   - 🌾 Female farmers health analysis system
-  - 🏠 Student housing management system
-  - 🔬 Multiple research and academic projects
+  - 🔬 Multiple applied-AI and academic research projects
 
 - **Experiences** (`/src/data/experiences.json`) - International experiences:
   - 🇹🇷 Turkey - AIESEC English teaching volunteer
   - 🇲🇦 Morocco - Baby care center volunteer
   - 🇹🇳 Tunisia - Post office internships
-  - 🇮🇳 India - Upcoming healthcare technology work
+  - 🇮🇳 India - ML/AI internship building a semantic search system (completed)
 
 - **Skills** (`/src/data/skills.json`) - Comprehensive skill set:
   - **Technical**: AI/ML, Backend, Frontend, DevOps, Data Analytics

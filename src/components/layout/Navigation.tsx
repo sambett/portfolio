@@ -8,6 +8,7 @@ const navItems = [
   { id: 'hero', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -121,7 +122,7 @@ export function Navigation() {
               <motion.a
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                href="mailto:bettaiebselma@fss.u-sfax.tn"
+                href="mailto:sbettaie56@gmail.com"
                 className="btn btn-primary focus-ring"
               >
                 Hire Me
@@ -192,7 +193,7 @@ export function Navigation() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: navItems.length * 0.05 }}
-                    href="mailto:bettaiebselma@fss.u-sfax.tn"
+                    href="mailto:sbettaie56@gmail.com"
                     className="btn btn-primary w-full justify-center"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >

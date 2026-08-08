@@ -1,6 +1,18 @@
 import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
+import projectsData from '../../data/projects.json';
+import experiencesData from '../../data/experiences.json';
+
+const allExperiences = [...experiencesData.technical, ...experiencesData.volunteer];
+const countriesCount = new Set(allExperiences.map((exp) => exp.country)).size;
+
+const heroStats = [
+  { value: String(projectsData.projects.length), label: 'Shipped Projects' },
+  { value: 'K8s', label: 'Governed GPU Platform (Thesis)' },
+  { value: '2+', label: 'Years Building' },
+  { value: String(countriesCount), label: 'Countries Worked In' },
+];
 
 export default function Hero() {
   const scrollToAbout = () => {
@@ -63,8 +75,8 @@ export default function Hero() {
           {/* Left Content */}
           <div className="order-2 lg:order-1 space-y-8">
             <motion.div variants={itemVariants} className="space-y-6">
-              <motion.h1 
-                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight"
+              <motion.h1
+                className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight"
                 style={{ letterSpacing: '-0.02em' }}
               >
                 Hello, I&apos;m{' '}
@@ -81,13 +93,13 @@ export default function Hero() {
                 className="text-xl sm:text-2xl text-gray-600 max-w-prose leading-relaxed"
                 variants={itemVariants}
               >
-                AI Engineer crafting innovative solutions that bridge 
-                cutting-edge technology with real-world impact.
+                MLOps Engineer who builds, deploys, and operates the
+                infrastructure AI systems actually run on.
               </motion.p>
             </motion.div>
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-3">
-              {['AI & Machine Learning', 'DevOps & Cloud', 'Computer Vision'].map((skill, index) => (
+              {['MLOps & Infrastructure', 'Kubernetes & Cloud', 'Applied AI'].map((skill, index) => (
                 <motion.span
                   key={skill}
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -114,7 +126,7 @@ export default function Hero() {
               <motion.a
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                href="mailto:bettaiebselma@fss.u-sfax.tn"
+                href="mailto:sbettaie56@gmail.com"
                 className="border-2 border-gray-900 text-gray-900 px-8 py-4 rounded-lg font-medium hover:bg-gray-900 hover:text-white transition-all duration-300 flex items-center justify-center gap-2"
               >
                 Get In Touch
@@ -146,7 +158,7 @@ export default function Hero() {
                 <Linkedin className="w-6 h-6" />
               </motion.a>
               <motion.a
-                href="mailto:bettaiebselma@fss.u-sfax.tn"
+                href="mailto:sbettaie56@gmail.com"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
                 className="text-gray-600 hover:text-gray-900 transition-colors"
@@ -154,6 +166,18 @@ export default function Hero() {
               >
                 <Mail className="w-6 h-6" />
               </motion.a>
+            </motion.div>
+
+            <motion.div
+              variants={itemVariants}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-gray-200"
+            >
+              {heroStats.map((stat) => (
+                <div key={stat.label}>
+                  <div className="text-2xl md:text-3xl font-bold text-gray-900">{stat.value}</div>
+                  <div className="text-xs md:text-sm text-gray-500 leading-snug mt-1">{stat.label}</div>
+                </div>
+              ))}
             </motion.div>
           </div>
 
@@ -170,7 +194,7 @@ export default function Hero() {
               >
                 <Image
                   src="/profile.jpg"
-                  alt="Selma Bettaieb - AI Engineer "
+                  alt="Selma Bettaieb - MLOps Engineer"
                   fill
                   className="object-cover rounded-2xl shadow-2xl"
                   priority
@@ -204,7 +228,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5, duration: 0.8 }}
         onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-gray-600 transition-colors focus-visible"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-gray-600 transition-colors focus-ring"
         aria-label="Scroll to about section"
       >
         <motion.div

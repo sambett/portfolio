@@ -3,7 +3,9 @@ import { motion } from 'framer-motion';
 import { Project } from '../../types';
 import ProjectFilters from './ProjectFilters';
 import ProjectCard from './ProjectCard';
+import FlagshipProjectCard from './FlagshipProjectCard';
 import ProjectModal from './ProjectModal';
+import { EASE_OUT } from '../../hooks/useAnimations';
 
 export default function Projects() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -68,7 +70,7 @@ export default function Projects() {
 
   if (loading) {
     return (
-      <section id="projects" className="scroll-section min-h-screen bg-gray-900 py-20">
+      <section id="projects" className="scroll-section min-h-screen bg-gray-900 section-padding">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="animate-pulse">
@@ -90,7 +92,7 @@ export default function Projects() {
 
   if (error) {
     return (
-      <section id="projects" className="scroll-section min-h-screen bg-gray-900 py-20">
+      <section id="projects" className="scroll-section min-h-screen bg-gray-900 section-padding">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-4xl font-bold text-white mb-4">Projects</h2>
@@ -107,15 +109,21 @@ export default function Projects() {
     );
   }
 
+  const flagship = projects.find((project) => project.category === 'MLOps Engineer');
+  const showFlagshipHero = selectedCategory === 'all' && !technologyFilter && !!flagship;
+  const gridProjects = showFlagshipHero
+    ? filteredProjects.filter((project) => project.id !== flagship!.id)
+    : filteredProjects;
+
   return (
     <>
-      <section id="projects" className="scroll-section min-h-screen bg-gray-900 py-20">
+      <section id="projects" className="scroll-section min-h-screen bg-gray-900 section-padding">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, ease: EASE_OUT }}
             viewport={{ once: true }}
             className="text-center mb-16"
           >
@@ -123,8 +131,9 @@ export default function Projects() {
               Featured Projects
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              A collection of innovative solutions spanning AI, full-stack development, 
-              and DevOps. Each project tackles real-world problems with cutting-edge technology.
+              From a governed Kubernetes platform for GPU research to applied AI and
+              full-stack systems — projects that emphasize how something is built,
+              deployed, and operated, not just which tools it name-drops.
             </p>
           </motion.div>
 
@@ -153,10 +162,18 @@ export default function Projects() {
             </p>
           </motion.div>
 
+          {/* Flagship Project */}
+          {showFlagshipHero && (
+            <FlagshipProjectCard
+              project={flagship!}
+              onClick={() => handleProjectClick(flagship!)}
+            />
+          )}
+
           {/* Projects Grid */}
           {filteredProjects.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredProjects.map((project, index) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {gridProjects.map((project, index) => (
                 <ProjectCard
                   key={project.id}
                   project={project}
@@ -181,7 +198,7 @@ export default function Projects() {
                   setSelectedCategory('all');
                   setTechnologyFilter('');
                 }}
-                className="bg-white text-black px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors focus-visible"
+                className="bg-white text-black px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors focus-ring"
               >
                 Clear All Filters
               </button>

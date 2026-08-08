@@ -1,12 +1,12 @@
 {
   "about": {
-    "bio": "I'm an AI engineer passionate about building technology that creates meaningful impact. Currently pursuing my degree at the Faculty of Sciences of Sfax.",
+    "bio": "I'm an MLOps engineer who builds, deploys, and operates the infrastructure AI systems run on — not just someone who plugs into AI/ML tools. Currently finishing my degree at the Faculty of Sciences of Sfax.",
     "background": " Through international volunteering across Turkey, Morocco, and Tunisia, I’ve gained a deep appreciation for global challenges and the role technology can play in solving them. While I don’t have all the answers about climate or conservation, I know the environment makes me feel more alive. I’m still discovering how I can help protect it — even in small ways — because a healthier planet means healthier people, and I care deeply about both",
     "education": "Computer Science & Communications, Faculty of Sciences of Sfax",
     "location": "Monastir, Tunisia",
     "interests": [
-      "Artificial Intelligence & Machine Learning", 
-      "DevOps & Cloud Infrastructure",
+      "MLOps & Cloud Infrastructure",
+      "Applied AI & Machine Learning",
       "Global Health Technology",
       "Cross-Cultural Collaboration"
     ],

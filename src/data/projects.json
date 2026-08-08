@@ -1,6 +1,165 @@
 {
   "projects": [
     {
+      "id": "ai-workbench-as-a-service",
+      "title": "AI Workbench as a Service",
+      "description": "On-premises, governed Kubernetes platform for self-service GPU research — policy-enforced provisioning, not a shared cluster free-for-all.",
+      "fullDescription": "AI Workbench as a Service is an on-premises Kubernetes platform that turns a shared GPU cluster into a governed, self-service research environment. Researchers get a JupyterHub notebook with the right GPU and environment in one click; admins keep control through Kyverno policies enforced at the Kubernetes admission layer, not by hand-reviewing requests. Storage runs on Longhorn, identity and container images go through GitLab OAuth and its registry, and Prometheus/Grafana with the DCGM exporter give GPU-level observability. Automation is scripted in Ansible; the API and admin dashboard are built on FastAPI and Flask. Built as my thesis project and validated on NVIDIA A2 GPU nodes for labs with data-sovereignty constraints that rule out managed cloud platforms. It does not yet have a highly-available control plane or TLS (HTTP only via NodePort) — both documented as open work.",
+      "category": "MLOps Engineer",
+      "techStack": ["Kubernetes", "Kyverno", "JupyterHub", "KubeSpawner", "Longhorn", "GitLab OAuth", "FastAPI", "Flask", "Ansible", "Prometheus", "Grafana", "NVIDIA GPU"],
+      "githubUrl": "https://github.com/sambett/AI-Workbench-as-a-Service",
+      "demoUrl": "https://youtu.be/sJ3FgZT5wu0",
+      "impact": [
+        "🎓 Thesis project — on-premises Kubernetes platform turning a shared GPU cluster into a governed, self-service research environment",
+        "🔐 GPU access capped and policy-enforced per pod via Kyverno at the admission layer, with a 40-minute idle-session timeout to reclaim idle GPUs",
+        "📊 GPU-level observability via Prometheus, Grafana, and the DCGM exporter, validated on NVIDIA A2 nodes",
+        "⚠️ Open work, disclosed not hidden: no HA control plane yet, no TLS (HTTP only via NodePort)"
+      ],
+      "featured": true,
+      "createdAt": "2026-03-21",
+      "updatedAt": "2026-08-06",
+      "published": true
+    },
+    {
+      "id": "spotify-data-lake",
+      "title": "Spotify Listening Analytics — Data Lake",
+      "description": "Batch data lake for Spotify listening data — Bronze/Silver/Gold pipeline on Spark and Delta Lake, queried in Trino, visualized in Superset.",
+      "fullDescription": "A batch data lake and pipeline for Spotify listening data, built on a Bronze/Silver/Gold medallion architecture: Apache Spark processes and cleans raw data, Delta Lake stores it on MinIO (S3-compatible object storage), and the Gold layer is queried through Trino and visualized in Superset. The Gold layer also trains and compares three models (Random Forest, Gradient Boosting, Linear Regression) to predict track mood (valence) and energy — R² lands at 0.18–0.21, which is modest. That's expected: the point of this project is demonstrating a working medallion pipeline end to end, not shipping a high-accuracy predictive product. This is a data pipeline that feeds ML workloads, not a model-serving or MLOps system.",
+      "category": "Data Engineering",
+      "techStack": ["Apache Spark", "Delta Lake", "MinIO", "Trino", "Apache Superset", "Docker Compose", "scikit-learn", "Spark MLlib"],
+      "githubUrl": "https://github.com/sambett/spotify",
+      "demoUrl": "https://youtu.be/O-z5IsLtaSk",
+      "impact": [
+        "🏗️ Bronze/Silver/Gold medallion pipeline: 4 raw tables (343MB) → 1 cleaned table → 23 analytics-ready Gold tables",
+        "📊 5 analytics types built on the Gold layer (descriptive, diagnostic, predictive, prescriptive, cognitive)",
+        "🎯 Mood/energy prediction R² of 0.18–0.21 (Gradient Boosting) — framed as pipeline validation, not a high-accuracy product",
+        "🔄 Automated 6-hour pipeline scheduling across Spark, Delta Lake, and Superset"
+      ],
+      "featured": false,
+      "createdAt": "2025-10-22",
+      "updatedAt": "2026-08-07",
+      "published": true
+    },
+    {
+      "id": "north-indian-cuisine-search",
+      "title": "North Indian Cuisine Semantic Search",
+      "description": "CPU-only semantic search over 3,499 North Indian recipes — Sentence Transformer embeddings, ChromaDB, sub-second results, no GPU required.",
+      "fullDescription": "A CPU-only semantic search application over 3,499 North Indian recipes, built with Sentence Transformer embeddings stored in ChromaDB and served through a Dockerized Streamlit UI. Average query response time is 0.416 seconds using about 1GB of RAM, with no GPU involved. The dataset started as 6,871 raw recipes from a Kaggle dataset and was cleaned down to the current set. An earlier prototype used a local Ollama LLM to generate answers on top of retrieval (closer to RAG); that generation step was dropped in the shipped version to keep search fast and resource-light, so what's live today is retrieval-only semantic search, not RAG.",
+      "category": "AI Engineer",
+      "techStack": ["Python", "Sentence Transformers", "ChromaDB", "Streamlit", "Docker", "Pandas", "NumPy"],
+      "githubUrl": "https://github.com/sambett/North-Indian-Cuisine-Search-System",
+      "demoUrl": "https://youtu.be/oGl7WEDB8m8",
+      "impact": [
+        "🔍 Semantic search across 3,499 recipes (cleaned from 6,871 raw entries) with sub-second (0.416s avg) response times",
+        "💻 CPU-only, ~1GB RAM — no GPU required, runs on standard hardware",
+        "🧭 Originally prototyped as RAG with a local Ollama LLM; simplified to pure retrieval for latency and resource use in the shipped version",
+        "🍽️ Three search modes: recipe-to-ingredients, ingredient-to-recipes, and general cuisine exploration"
+      ],
+      "featured": false,
+      "createdAt": "2025-06-25",
+      "updatedAt": "2025-08-01",
+      "published": true
+    },
+    {
+      "id": "twise-feedback",
+      "title": "TWISE Feedback Platform",
+      "description": "Privacy-first, fully local event feedback platform — sentiment analysis runs on-device via DistilBERT, no cloud calls. Built during a hackathon.",
+      "fullDescription": "TWISE is a privacy-first feedback platform for small events (conferences, workshops, weddings) that runs entirely locally — a Next.js frontend, an Express.js API, and a local DistilBERT model for real-time sentiment analysis, with MySQL for storage and no calls to external APIs. Built during a hackathon. Known limitations, disclosed in the repo: the model is English-only, so multilingual input (French, Spanish, etc.) is classified poorly; and because it's a binary sentiment model forced into 3 classes with a fixed threshold, neutral feedback (\"it was alright\") can get misclassified as strongly positive.",
+      "category": "AI Engineer",
+      "techStack": ["Next.js", "Express.js", "DistilBERT", "MySQL", "Transformers.js"],
+      "githubUrl": "https://github.com/sambett/twise-feedback",
+      "demoUrl": "https://youtu.be/h-hxOHiDYVg",
+      "impact": [
+        "🔒 Fully local sentiment analysis (DistilBERT) — no cloud API calls, built for a hackathon",
+        "🎭 Multi-event support with an admin dashboard and per-event feedback forms",
+        "⚠️ Disclosed limitations: English-only model (weak on French/Spanish input), and neutral-sentiment detection is unreliable due to a binary model forced into 3 classes"
+      ],
+      "featured": false,
+      "createdAt": "2025-02-07",
+      "updatedAt": "2025-08-08",
+      "published": true
+    },
+    {
+      "id": "plant-disease-classification",
+      "title": "Plant Disease Classification (Transfer Learning)",
+      "description": "Academic research comparing VGG16 vs ResNet50 transfer learning for plant disease classification — 98% test accuracy with VGG16, partial freezing.",
+      "fullDescription": "A research project comparing transfer-learning strategies (full training, partial freezing, full freezing) with VGG16 and ResNet50 on a 1,530-image, 3-class plant disease dataset (Healthy, Powdery, Rust). The best result — 98% test accuracy — came from VGG16 with a partial-freezing strategy; ResNet50 topped out at 62% on the same data. The write-up also argues accuracy alone is misleading on a dataset this size and imbalance, and evaluates with confusion matrices, precision, recall, and F1. Academic coursework supervised by Dr. Emna Fendri and Dr. Sahar Dammak at the Faculty of Sciences of Sfax — not a production system.",
+      "category": "AI Engineer",
+      "techStack": ["TensorFlow", "Keras", "VGG16", "ResNet50", "OpenCV", "Python", "Streamlit"],
+      "githubUrl": "https://github.com/sambett/leaf_classification",
+      "demoUrl": "https://sambett.github.io/leaf/",
+      "impact": [
+        "📊 98% test accuracy with VGG16 (partial-freezing) vs 62% for ResNet50 on the same 1,530-image dataset",
+        "🔬 Evaluated beyond raw accuracy — confusion matrices, precision, recall, F1 — to account for class imbalance",
+        "🎓 Supervised research at the Faculty of Sciences of Sfax (Dr. Emna Fendri, Dr. Sahar Dammak)",
+        "🌐 Interactive project site with a live classifier demo and full paper"
+      ],
+      "featured": false,
+      "createdAt": "2025-06-13",
+      "updatedAt": "2025-06-14",
+      "published": true
+    },
+    {
+      "id": "construction-helmet-detection",
+      "title": "Construction Helmet Detection",
+      "description": "Real-time construction-site safety monitoring with YOLOv8 — 95.7% mAP50 on helmets, 92.8% on heads; person detection is a known weak spot.",
+      "fullDescription": "A YOLOv8 object-detection system for construction-site safety monitoring, processing images, video, and webcam feeds through a Streamlit interface to flag helmet compliance. Helmet detection reaches 95.7% mAP50 and head detection 92.8% mAP50 — the two classes the safety check actually depends on. The third class, person detection, sits at 2.4% mAP50 and is a known, unresolved gap in the current model; the commonly-quoted \"overall\" mAP50 of 63.6% is dragged down by that broken class and isn't a meaningful single number for how well the compliance check works.",
+      "category": "AI Engineer",
+      "techStack": ["Python", "YOLOv8", "OpenCV", "Streamlit", "NumPy", "Pandas"],
+      "githubUrl": "https://github.com/sambett/hamlet_detection",
+      "demoUrl": "https://hamlet-detection.streamlit.app/",
+      "impact": [
+        "🦺 Helmet detection at 95.7% mAP50, head detection at 92.8% mAP50 — the classes the safety check relies on",
+        "⚠️ Person-class detection is a known weak spot (2.4% mAP50) — disclosed, not papered over with the higher-looking \"overall\" number",
+        "⚡ Real-time inference across image, video, and webcam input via a Streamlit interface",
+        "🔧 Full dataset pipeline converting PASCAL VOC annotations to YOLO format"
+      ],
+      "featured": false,
+      "createdAt": "2025-04-25",
+      "updatedAt": "2025-04-25",
+      "published": true
+    },
+    {
+      "id": "female-farmers-health",
+      "title": "Female Farmers Occupational Health Dashboard",
+      "description": "Occupational health risk analysis for female farmers — PCA/MCA/ANOVA and a Random Forest risk model, served through a FastAPI + React/TypeScript dashboard.",
+      "fullDescription": "An occupational health risk analysis for female agricultural workers, combining statistical modeling (PCA, MCA, ANOVA) with a Random Forest risk-prediction model and NLP-based text analysis of interview data, served through a FastAPI backend and a React/TypeScript dashboard. The dataset is small — 81 farmers across 61 variables — which limits how far the risk model's predictions can be expected to generalize; that sample size is a real constraint on this project's conclusions, not just fine print.",
+      "category": "Software Engineer",
+      "techStack": ["FastAPI", "React", "TypeScript", "scikit-learn", "Pandas", "NLTK", "SciPy"],
+      "githubUrl": "https://github.com/sambett/female-farmers-health-analysis",
+      "demoUrl": "https://female-farmers-health-analysis.vercel.app/",
+      "impact": [
+        "⚕️ Statistical risk modeling (PCA, MCA, ANOVA) plus a Random Forest predictor, delivered through a full-stack FastAPI + React/TypeScript dashboard",
+        "📝 NLP text analysis of French-language agricultural interviews to extract structured risk factors",
+        "📏 Sample size disclosed as a limitation: 81 farmers, 61 variables — too small to claim strong generalizability",
+        "🌍 Addresses an under-studied occupational health gap for women in agriculture"
+      ],
+      "featured": false,
+      "createdAt": "2025-03-06",
+      "updatedAt": "2025-04-24",
+      "published": true
+    },
+    {
+      "id": "docconnect",
+      "title": "DocConnect",
+      "description": "Professor availability & appointment tracking system — Spring Boot REST API with JWT auth, Angular frontend, multi-container Docker deployment.",
+      "fullDescription": "DocConnect tracks professor availability so students stop making wasted trips to office hours: professors update real-time availability, students track it and get notified. Built as a Spring Boot REST API with JWT authentication and MySQL/JPA, an Angular frontend, and a multi-container Docker deployment. This is a full-stack/auth/Docker demonstration project, not an AI or infrastructure one.",
+      "category": "Software Engineer",
+      "techStack": ["Spring Boot", "Java 21", "Angular 17", "MySQL", "JWT", "Docker", "TypeScript"],
+      "githubUrl": "https://github.com/sambett/DocConnect-app",
+      "demoUrl": "https://www.youtube.com/watch?v=HEmzNXPbQMg&feature=youtu.be",
+      "impact": [
+        "🏫 Solves a real workflow problem: students no longer need to guess professor office-hours availability",
+        "🔧 Multi-container Docker Compose deployment for one-command setup",
+        "🔐 JWT-based stateless authentication across the Spring Boot API",
+        "📊 Real-time availability status with notifications and history tracking"
+      ],
+      "featured": false,
+      "createdAt": "2025-04-22",
+      "updatedAt": "2025-08-02",
+      "published": true
+    },
+    {
       "id": "neurorag",
       "title": "NeuroChatRAG - Medical AI System",
       "description": "Award-winning RAG system for neurological disease information with dual-complexity responses",
@@ -18,46 +177,6 @@
       "featured": true,
       "createdAt": "2024-03-15",
       "updatedAt": "2024-03-15",
-      "published": true
-    },
-    {
-      "id": "docconnect",
-      "title": "DocConnect - University Management Platform",
-      "description": "Full-stack professor availability system with real-time notifications and Docker deployment",
-      "fullDescription": "DocConnect is a comprehensive full-stack web application that solves the real-world university problem of students not knowing when professors are available for consultations. The system allows professors to update their real-time availability status while enabling students to track availability, set notifications, and manage favorites - eliminating wasted trips to professors' offices.",
-      "category": "Software Engineer",
-      "techStack": ["Spring Boot", "Java 21", "Angular 17", "MySQL", "JWT", "Docker", "Tailwind CSS", "TypeScript"],
-      "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://www.youtube.com/watch?v=HEmzNXPbQMg&feature=youtu.be",
-      "impact": [
-        "🏫 Solves actual university workflow problems - students frequently visiting professors during non-available hours",
-        "🔧 Complete containerization with Docker Compose for one-command deployment anywhere",
-        "🔐 Production-ready with JWT stateless authentication and comprehensive security implementation",
-        "📊 Real-time data management with notification system and status history tracking"
-      ],
-      "featured": true,
-      "createdAt": "2024-02-20",
-      "updatedAt": "2024-02-20",
-      "published": true
-    },
-    {
-      "id": "female-farmers-health",
-      "title": "Female Farmers Health Risk Analysis",
-      "description": "AI-powered agricultural health risk assessment with PCA/MCA dimensionality reduction and multilingual NLP",
-      "fullDescription": "An AI-powered agricultural health risk assessment platform specifically designed to address occupational health hazards faced by women farmers. The system uses sophisticated PCA/MCA dimensionality reduction with machine learning for comprehensive health risk assessment, processing French agricultural interviews to extract structured health risk factors.",
-      "category": "AI Engineer",
-      "techStack": ["Python", "scikit-learn", "NLTK", "FastAPI", "PCA/MCA", "RandomForest", "Pandas", "NumPy"],
-      "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://female-farmers-health-analysis.vercel.app/",
-      "impact": [
-        "🌍 Addresses critical public health crisis affecting millions of agricultural workers globally",
-        "📊 Sophisticated PCA/MCA dimensionality reduction reducing feature space by 70% while preserving 95% variance",
-        "🇫🇷 Domain-specific NLP system for French agricultural terminology with custom keyword extraction",
-        "⚕️ Multi-modal risk modeling (respiratory/skin/neurological) with 85%+ accuracy using reduced-dimension feature space"
-      ],
-      "featured": true,
-      "createdAt": "2024-01-10",
-      "updatedAt": "2024-01-10",
       "published": true
     },
     {
@@ -121,26 +240,6 @@
       "published": true
     },
     {
-      "id": "twise-feedback",
-      "title": "AI-Powered Universal Feedback Platform",
-      "description": "Real-time sentiment analysis platform with DistilBERT achieving 95% accuracy ",
-      "fullDescription": "A real-time feedback collection and analytics platform that uses machine learning for sentiment analysis. The system supports multiple event types (research conferences, weddings, corporate demos) with customizable themes and provides live dashboard analytics using DistilBERT multilingual sentiment model.",
-      "category": "AI Engineer",
-      "techStack": ["Next.js 15", "React 19", "TypeScript", "Transformers.js", "DistilBERT", "Firebase", "Tailwind CSS"],
-      "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://youtu.be/h-hxOHiDYVg",
-      "impact": [
-        "🤖 Real-time AI sentiment analysis using DistilBERT (95% accuracy vs 60% keyword matching)",
-        "🎭 Multi-tenant event management with customizable themes and branding",
-        "📊 Live dashboards with interactive charts and real-time updates",
-        "🔄 QR code generation for easy mobile access to feedback forms with multilingual support"
-      ],
-      "featured": true,
-      "createdAt": "2024-03-01",
-      "updatedAt": "2024-03-01",
-      "published": true
-    },
-    {
       "id": "kubernetes-nfs-storage",
       "title": "Kubernetes NFS Storage Platform",
       "description": "Automated 3-node Kubernetes cluster with NFSv4 persistent storage using Infrastructure as Code",
@@ -158,66 +257,6 @@
       "featured": false,
       "createdAt": "2025-1-15",
       "updatedAt": "2025-5-15",
-      "published": true
-    },
-    {
-      "id": "plant-disease-classification",
-      "title": "Plant Disease Classification Using Deep Learning",
-      "description": "Transfer learning comparison study for agricultural disease detection with VGG16 vs ResNet50",
-      "fullDescription": "A comparative study of transfer learning strategies for agricultural disease detection using limited dataset, focused on optimal model selection for small-scale agricultural applications. The system classifies plant diseases across 3 categories (Healthy, Powdery, Rust diseases) with comprehensive evaluation using confusion matrices, precision, recall, F1-scores.",
-      "category": "AI Engineer",
-      "techStack": ["TensorFlow", "Keras", "VGG16", "ResNet50", "OpenCV", "Python", "Streamlit"],
-      "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://sambett.github.io/leaf/",
-      "impact": [
-        "🌱 Research-validated findings: VGG16 outperformed ResNet50 on small datasets due to reduced overfitting",
-        "📊 Comprehensive evaluation using confusion matrices, precision, recall, F1-scores beyond simple accuracy",
-        "🔬 Best results with partial freezing strategy achieving optimal balance between feature preservation and domain adaptation",
-        "🌐 Interactive web application for real-time disease classification with educational documentation"
-      ],
-      "featured": false,
-      "createdAt": "2025-02-01",
-      "updatedAt": "2025-02-01",
-      "published": true
-    },
-    {
-      "id": "north-indian-cuisine-search",
-      "title": "North Indian Cuisine Semantic Search System",
-      "description": "CPU-optimized semantic search for safe ingredient discovery with vector embeddings across 3,500+ recipes",
-      "fullDescription": "A CPU-optimized semantic search application that enables safe and intelligent recipe discovery through vector embeddings, helping users (especially those with food allergies) quickly identify ingredients in 3,500+ authentic North Indian recipes. Built during a month-long visit to North India to understand local cuisine and ingredients.",
-      "category": "AI Engineer",
-      "techStack": ["Python", "Sentence Transformers", "ChromaDB", "Streamlit", "Docker", "Pandas", "NumPy"],
-      "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://youtu.be/oGl7WEDB8m8",
-      "impact": [
-        "🍽️ Safety-first search enabling people with food allergies to quickly check ingredient lists",
-        "🔍 Three search types: recipe-to-ingredients, ingredient-to-recipes, and general cuisine exploration",
-        "📊 Data engineering: processed 6,871 raw recipes → 3,499 clean recipes with 57% quality improvement",
-        "🌏 Practical health safety tool solving real-world travel and dietary management challenges"
-      ],
-      "featured": false,
-      "createdAt": "2025-06-20",
-      "updatedAt": "2025-08-20",
-      "published": true
-    },
-    {
-      "id": "construction-helmet-detection",
-      "title": "Construction Safety Helmet Detection System",
-      "description": "YOLOv8-based safety monitoring with real-time compliance tracking achieving 63.6% mAP50",
-      "fullDescription": "A computer vision application that monitors construction sites for proper helmet usage using YOLOv8 object detection, providing real-time safety compliance monitoring through a web interface. The system processes images, videos, and live webcam feeds with safety analytics and violation detection.",
-      "category": "AI Engineer",
-      "techStack": ["Python", "YOLOv8", "OpenCV", "Streamlit", "NumPy", "Pandas", "Computer Vision"],
-      "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://hamlet-detection.streamlit.app/",
-      "impact": [
-        "🦺 Trained custom YOLOv8 model achieving 63.6% mAP50 across 3 classes (helmet, head, person)",
-        "⚡ Real-time processing with sub-second inference times for safety monitoring applications",
-        "📊 Safety analytics with real-time compliance tracking, violation detection, and timeline visualization",
-        "🔧 Complete dataset engineering pipeline converting PASCAL VOC annotations to YOLO format"
-      ],
-      "featured": false,
-      "createdAt": "2025-04-10",
-      "updatedAt": "2025-05-10",
       "published": true
     }
   ]

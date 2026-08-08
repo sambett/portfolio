@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
+ * Shared easing curve for scroll-reveal animations (Framer Motion).
+ * Used across sections so reveals feel consistent site-wide.
+ */
+export const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
+
+/**
  * Custom hook for easy animation management
  * Provides intersection observer for scroll-triggered animations
  */

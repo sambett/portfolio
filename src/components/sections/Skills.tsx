@@ -1,0 +1,84 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { Boxes, Database, Activity, Brain, Code2, type LucideIcon } from 'lucide-react';
+import TechBadge from '../ui/TechBadge';
+import { techCategories, type TechCategoryIcon } from '../../data/techCategories';
+import { EASE_OUT } from '../../hooks/useAnimations';
+
+const ICONS: Record<TechCategoryIcon, LucideIcon> = {
+  infra: Boxes,
+  mlops: Database,
+  observability: Activity,
+  ai: Brain,
+  languages: Code2,
+};
+
+export default function Skills() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: EASE_OUT },
+    },
+  };
+
+  return (
+    <section id="skills" className="section-padding bg-white">
+      <div className="container-custom">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          className="max-w-5xl mx-auto"
+        >
+          <motion.div variants={itemVariants} className="text-center mb-16">
+            <h2 className="text-display-lg mb-6 gradient-text">Skills &amp; Tech Stack</h2>
+            <div className="w-24 h-px bg-gradient-to-r from-transparent via-neutral-300 to-transparent mx-auto mb-6" />
+            <p className="text-body max-w-2xl mx-auto">
+              The tools behind the projects above, grouped by where they sit in the stack.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {techCategories.map((category) => {
+              const Icon = ICONS[category.icon];
+              return (
+                <motion.div
+                  key={category.name}
+                  variants={itemVariants}
+                  className="card card-hover p-6"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center text-primary-600 flex-shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-heading-sm text-gray-900">{category.name}</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {category.tools.map((tool) => (
+                      <TechBadge key={tool} label={tool} />
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

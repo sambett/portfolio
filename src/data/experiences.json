@@ -1,16 +1,44 @@
 {
-  "experiences": [
+  "technical": [
     {
-      "id": "aiesec-turkey",
-      "country": "Turkey",
-      "flag": "🇹🇷",
-      "role": "English Language Teaching Intern",
-      "description": "Designed and delivered English language courses to adult learners older than myself. Applied modern teaching methodologies to promote comprehension and engagement while building intercultural communication skills and adapting to new cultural norms. Developed leadership and curriculum planning skills in an unfamiliar educational setting.",
-      "impact": "Enhanced cross-cultural communication skills and gained experience in educational methodology",
-      "stats": "AIESEC Global Volunteer",
-      "projects": ["Teaching", "Cultural Exchange", "Leadership"],
+      "id": "des-laboratory-thesis",
+      "country": "Tunisia",
+      "flag": "🇹🇳",
+      "role": "End-of-Studies Thesis Intern — AI Workbench as a Service",
+      "description": "End-of-studies thesis internship at DES Laboratory (Sfax, Tunisia), building AI Workbench as a Service — an on-premises, governed Kubernetes platform that turns a shared GPU cluster into self-service infrastructure for researchers. Built the GPU admission policy layer with Kyverno, wired JupyterHub/KubeSpawner to GitLab OAuth for identity-aware notebook provisioning, set up Longhorn persistent storage, and stood up a Prometheus/Grafana/DCGM observability stack. Automated cluster deployment with Ansible.",
+      "impact": "Delivered a governed, self-service Kubernetes GPU platform as the capstone thesis project",
+      "stats": "Kubernetes Platform · Thesis Project",
+      "projects": ["Kubernetes", "Kyverno", "MLOps Platform", "GPU Infrastructure"],
       "status": "completed",
-      "year": "Summer 2022"
+      "year": "Spring–Summer 2026",
+      "videoUrl": "https://www.youtube.com/watch?v=sJ3FgZT5wu0"
+    },
+    {
+      "id": "india-internship",
+      "country": "India",
+      "flag": "🇮🇳",
+      "role": "ML/AI Intern — Semantic Search",
+      "description": "Built a CPU-only semantic search system over North Indian recipes for safe ingredient discovery: Sentence Transformer embeddings stored in ChromaDB, serving 3,499 cleaned recipes (from 6,871 raw) through a Dockerized Streamlit UI with sub-second average query times (~0.4s) and no GPU required. Supports three search modes — recipe-to-ingredients, ingredient-to-recipes, and general cuisine exploration. An early prototype added local LLM generation (Ollama) on top of retrieval; that was dropped in the shipped version to keep search fast and resource-light.",
+      "impact": "Shipped a CPU-only semantic search system serving 3,499 recipes with sub-second query times",
+      "stats": "3,499 Recipes · Sub-Second Search",
+      "projects": ["Semantic Search", "Sentence Transformers", "ChromaDB", "CPU-Only Deployment"],
+      "status": "completed",
+      "year": "Summer 2025",
+      "videoUrl": "https://www.youtube.com/watch?v=1OJADtgWwlY"
+    }
+  ],
+  "volunteer": [
+    {
+      "id": "tunisia-post",
+      "country": "Tunisia",
+      "flag": "🇹🇳",
+      "role": "Operations Intern",
+      "description": "Completed two cycles of internships at the Tunisian Post Office in high-volume customer service environments, assisting with documentation, logistics, and citizen-facing processes. Gave me a ground-level view of how public-sector services actually run operationally, day to day.",
+      "impact": "Gained insight into public-sector operations and citizen-facing service delivery",
+      "stats": "2 Internship Cycles",
+      "projects": ["Customer Service", "Documentation & Logistics", "Public Sector Operations"],
+      "status": "completed",
+      "year": "Summer 2024"
     },
     {
       "id": "morocco-volunteer",
@@ -25,28 +53,16 @@
       "year": "Summer 2023"
     },
     {
-      "id": "tunisia-post",
-      "country": "Tunisia",
-      "flag": "🇹🇳",
-      "role": "Infrastructure & Operations Intern",
-      "description": "Completed two cycles of internships at Tunisian Post Office, working in high-volume customer service environments. Learned how digital infrastructure intersects with real-world government services while assisting with documentation, logistics, and citizen-facing processes.",
-      "impact": "Gained insights into government digital transformation and public sector workflows",
-      "stats": "2 Internship Cycles",
-      "projects": ["Government Services", "Digital Infrastructure", "Operations"],
+      "id": "aiesec-turkey",
+      "country": "Turkey",
+      "flag": "🇹🇷",
+      "role": "English Language Teaching Intern",
+      "description": "Designed and delivered English language courses to adult learners older than myself. Applied modern teaching methodologies to promote comprehension and engagement while building intercultural communication skills and adapting to new cultural norms. Developed leadership and curriculum planning skills in an unfamiliar educational setting.",
+      "impact": "Enhanced cross-cultural communication skills and gained experience in educational methodology",
+      "stats": "AIESEC Global Volunteer",
+      "projects": ["Teaching", "Cultural Exchange", "Leadership"],
       "status": "completed",
-      "year": "Summer 2024"
-    },
-    {
-  "id": "india-internship",
-  "country": "India",
-  "flag": "🇮🇳",
-  "role": "ML/AI Intern",
-  "description": "Built a semantic search system to identify ingredients in North Indian recipes, addressing real-world challenges in food transparency and allergy awareness during a summer stay. Focused on safe cultural food exploration using vector-based search.",
-  "impact": "Enabled safer ingredient discovery through semantic search",
-  "stats": "Healthcare Focus",
-  "projects": ["Semantic Search", "Food Safety", "AI for Health"],
-  "status": "completed",
-  "year": "Summer 2025"
-}
+      "year": "Summer 2022"
+    }
   ]
 }
