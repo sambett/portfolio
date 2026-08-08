@@ -56,6 +56,13 @@ export default function Contact() {
       color: 'text-blue-600 hover:text-blue-700'
     },
     {
+      icon: Mail,
+      label: 'Alternate Email',
+      value: 'selmabettaieb9@gmail.com',
+      href: 'mailto:selmabettaieb9@gmail.com',
+      color: 'text-blue-600 hover:text-blue-700'
+    },
+    {
       icon: Linkedin,
       label: 'LinkedIn',
       value: 'linkedin.com/in/sambett',
