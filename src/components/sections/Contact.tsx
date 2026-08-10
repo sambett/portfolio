@@ -6,13 +6,13 @@ type CvVariant = 'mlops' | 'ai';
 
 const CV_FILES: Record<CvVariant, { file: string; filename: string; label: string }> = {
   mlops: {
-    file: '/mlops-engineer-resume.pdf',
-    filename: 'Selma_Bettaieb_MLOps_Engineer_Resume.pdf',
+    file: '/Selma_Bettaieb_MLOps_CV.pdf',
+    filename: 'Selma_Bettaieb_MLOps_CV.pdf',
     label: 'MLOps Engineer CV',
   },
   ai: {
-    file: '/ai-engineer-resume.pdf',
-    filename: 'Selma_Bettaieb_AI_Engineer_Resume.pdf',
+    file: '/Selma_Bettaieb_AiMl_CV.pdf',
+    filename: 'Selma_Bettaieb_AiMl_CV.pdf',
     label: 'AI Engineer CV',
   },
 };
