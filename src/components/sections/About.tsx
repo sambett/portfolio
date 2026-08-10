@@ -55,7 +55,7 @@ export function About() {
   };
 
   return (
-    <section id="about" className="section-padding bg-gradient-to-br from-white to-neutral-50">
+    <section id="about" className="section-padding bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-900 dark:to-neutral-950">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -102,7 +102,7 @@ export function About() {
               
               {/* Education & Location */}
               <div className="card card-hover p-6">
-                <h3 className="text-heading-sm mb-4 text-primary-600">Details</h3>
+                <h3 className="text-heading-sm mb-4 text-primary-600 dark:text-primary-400">Details</h3>
                 <div className="space-y-4">
                   <div>
                     <div className="text-label mb-1">Education</div>
@@ -119,7 +119,7 @@ export function About() {
 
               {/* Interests */}
               <div className="card card-hover p-6">
-                <h3 className="text-heading-sm mb-4 text-primary-600">Focus Areas</h3>
+                <h3 className="text-heading-sm mb-4 text-primary-600 dark:text-primary-400">Focus Areas</h3>
                 <div className="flex flex-wrap gap-2">
                   {aboutData.interests.map((interest, index) => (
                     <motion.span
@@ -132,7 +132,7 @@ export function About() {
                         ease: [0.25, 1, 0.5, 1]
                       }}
                       viewport={{ once: true }}
-                      className="px-3 py-1.5 bg-primary-50 text-primary-700 text-xs font-medium rounded-full border border-primary-100 hover:bg-primary-100 transition-colors animate-card-lift"
+                      className="px-3 py-1.5 bg-primary-50 dark:bg-primary-500/10 text-primary-700 dark:text-primary-400 text-xs font-medium rounded-full border border-primary-100 dark:border-primary-500/20 hover:bg-primary-100 dark:hover:bg-primary-500/20 transition-colors animate-card-lift"
                     >
                       {interest}
                     </motion.span>

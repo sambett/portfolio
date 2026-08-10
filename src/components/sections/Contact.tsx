@@ -74,14 +74,14 @@ export default function Contact() {
       label: 'GitHub',
       value: 'github.com/sambett',
       href: 'https://github.com/sambett',
-      color: 'text-gray-700 hover:text-gray-900'
+      color: 'text-gray-700 dark:text-neutral-300 hover:text-gray-900 dark:hover:text-white'
     },
     {
       icon: MapPin,
       label: 'Location',
       value: 'Monastir, Tunisia',
       href: null,
-      color: 'text-gray-700 hover:text-gray-900'
+      color: 'text-gray-700 dark:text-neutral-300 hover:text-gray-900 dark:hover:text-white'
     }
   ];
 
@@ -109,7 +109,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding bg-gradient-to-br from-gray-50 via-white to-gray-100">
+    <section id="contact" className="section-padding bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-neutral-900 dark:via-neutral-900 dark:to-neutral-950">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -121,7 +121,7 @@ export default function Contact() {
           {/* Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
             <h2 className="text-display-lg mb-6 gradient-text">Let&apos;s Work Together</h2>
-            <div className="w-24 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent mx-auto mb-6"></div>
+            <div className="w-24 h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-neutral-600 to-transparent mx-auto mb-6"></div>
             <p className="text-body-lg max-w-3xl mx-auto">
               I&apos;m always interested in new opportunities and collaborations. 
               Whether you have a project idea, job opportunity, or just want to connect, 
@@ -133,7 +133,7 @@ export default function Contact() {
             {/* Contact Information */}
             <motion.div variants={itemVariants} className="space-y-8">
               <div className="card surface-subtle p-8">
-                <h3 className="text-heading-md mb-6 text-gray-900">Get In Touch</h3>
+                <h3 className="text-heading-md mb-6">Get In Touch</h3>
                 <p className="text-body leading-relaxed mb-8">
                   I&apos;m currently open to full-time opportunities in MLOps Engineering,
                   with Applied AI and full-stack development as supporting strengths. I&apos;m
@@ -151,7 +151,7 @@ export default function Contact() {
                       viewport={{ once: true }}
                       className="flex items-center gap-4"
                     >
-                      <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center flex-shrink-0 shadow-md border border-gray-100">
+                      <div className="w-12 h-12 bg-white dark:bg-neutral-800 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md border border-gray-100 dark:border-neutral-700">
                         <link.icon className={`w-6 h-6 ${link.color}`} />
                       </div>
                       <div>
@@ -166,7 +166,7 @@ export default function Contact() {
                             {link.value}
                           </a>
                         ) : (
-                          <div className="text-gray-900 font-medium">{link.value}</div>
+                          <div className="text-gray-900 dark:text-white font-medium">{link.value}</div>
                         )}
                       </div>
                     </motion.div>
@@ -179,13 +179,13 @@ export default function Contact() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.6 }}
                   viewport={{ once: true }}
-                  className="mt-8 bg-green-50 rounded-lg p-6 border border-green-200"
+                  className="mt-8 bg-green-50 dark:bg-green-500/10 rounded-lg p-6 border border-green-200 dark:border-green-500/20"
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                    <span className="text-green-900 font-medium">Currently Available</span>
+                    <span className="text-green-900 dark:text-green-400 font-medium">Currently Available</span>
                   </div>
-                  <p className="text-green-700 text-sm">
+                  <p className="text-green-700 dark:text-green-400/80 text-sm">
                     Open to new opportunities starting immediately. 
                     Interested in remote, hybrid, or on-site positions.
                   </p>
@@ -195,7 +195,7 @@ export default function Contact() {
 
             {/* Contact Form */}
             <motion.div variants={itemVariants}>
-              <div className="card p-8 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100">
+              <div className="card p-8 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-500/10 dark:to-indigo-500/10 border border-blue-100 dark:border-blue-500/20">
                 <div className="text-center mb-8">
                   <motion.div
                     whileHover={{ scale: 1.1, rotate: 5 }}
@@ -204,17 +204,17 @@ export default function Contact() {
                   >
                     <FileText className="w-10 h-10 text-white" />
                   </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Download My CV</h3>
-                  <p className="text-gray-600 mb-6 max-w-md mx-auto">
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">Download My CV</h3>
+                  <p className="text-gray-600 dark:text-neutral-300 mb-6 max-w-md mx-auto">
                     Same experience, different emphasis — pick the CV that matches the role
                     you&apos;re looking to fill.
                   </p>
 
                   <div className="flex flex-wrap justify-center gap-2 mb-8 text-xs">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-medium">MLOps Engineer</span>
-                    <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full font-medium">Applied AI</span>
-                    <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full font-medium">Full-Stack Dev</span>
-                    <span className="px-3 py-1 bg-orange-100 text-orange-700 rounded-full font-medium">Global Experience</span>
+                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-full font-medium">MLOps Engineer</span>
+                    <span className="px-3 py-1 bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 rounded-full font-medium">Applied AI</span>
+                    <span className="px-3 py-1 bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 rounded-full font-medium">Full-Stack Dev</span>
+                    <span className="px-3 py-1 bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 rounded-full font-medium">Global Experience</span>
                   </div>
                 </div>
 
@@ -277,7 +277,7 @@ export default function Contact() {
                     <motion.div
                       initial={{ opacity: 0, y: 10, scale: 0.9 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      className="bg-green-50 border border-green-200 rounded-xl p-6 text-center"
+                      className="bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 rounded-xl p-6 text-center"
                     >
                       <motion.div
                         animate={{ rotate: [0, -10, 10, 0] }}
@@ -286,10 +286,10 @@ export default function Contact() {
                       >
                         📄✨
                       </motion.div>
-                      <p className="text-green-700 font-bold text-lg mb-2">
+                      <p className="text-green-700 dark:text-green-400 font-bold text-lg mb-2">
                         {CV_FILES[downloadStatus.variant].label} Downloaded!
                       </p>
-                      <p className="text-green-600">
+                      <p className="text-green-600 dark:text-green-400/80">
                         Thanks for your interest! Feel free to reach out via email or LinkedIn.
                       </p>
                     </motion.div>
@@ -299,7 +299,7 @@ export default function Contact() {
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="text-red-600 text-center bg-red-50 border border-red-200 rounded-xl p-4"
+                      className="text-red-600 dark:text-red-400 text-center bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl p-4"
                     >
                       <p className="font-medium mb-1">Download failed!</p>
                       <p className="text-sm">Please try again or email me directly for my CV.</p>
@@ -313,9 +313,9 @@ export default function Contact() {
           {/* Footer */}
           <motion.div
             variants={itemVariants}
-            className="mt-16 pt-8 border-t border-gray-200 text-center"
+            className="mt-16 pt-8 border-t border-gray-200 dark:border-neutral-800 text-center"
           >
-            <p className="text-gray-500 text-sm">
+            <p className="text-gray-500 dark:text-neutral-500 text-sm">
               © {new Date().getFullYear()} Selma Bettaieb. Built with Next.js, TypeScript, and Tailwind CSS.
             </p>
           </motion.div>

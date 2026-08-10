@@ -23,14 +23,14 @@ export function Navigation() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      
+
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsVisible(false);
         setIsMobileMenuOpen(false); // Close mobile menu when hiding
       } else {
         setIsVisible(true);
       }
-      
+
       setLastScrollY(currentScrollY);
     };
 
@@ -74,11 +74,11 @@ export function Navigation() {
         initial={{ y: 0 }}
         animate={{ y: isVisible ? 0 : -100 }}
         transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
-        className="nav-autohide bg-white/90 backdrop-blur-md border-b border-neutral-200/50"
+        className="nav-autohide bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border-b border-neutral-200/50 dark:border-neutral-700/50"
       >
         <div className="container-custom">
           <div className="flex items-center justify-between h-16">
-            
+
             {/* Logo */}
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -98,21 +98,21 @@ export function Navigation() {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => scrollToSection(item.id)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg focus-ring ${
+                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-lg focus-ring ${
                     activeSection === item.id
-                      ? 'text-primary-600 bg-primary-50'
-                      : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50'
+                      ? 'text-primary-600 dark:text-primary-400'
+                      : 'text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
                   }`}
                   aria-label={`Navigate to ${item.label}`}
                 >
-                  {item.label}
                   {activeSection === item.id && (
-                    <motion.div
-                      layoutId="activeSection"
-                      className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary-600 rounded-full"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    <motion.span
+                      layoutId="activePill"
+                      className="absolute inset-0 bg-primary-50 dark:bg-primary-500/10 rounded-lg -z-10"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
+                  {item.label}
                 </motion.button>
               ))}
             </div>
@@ -134,7 +134,7 @@ export function Navigation() {
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-neutral-700 hover:text-neutral-900 focus-ring p-2 rounded-lg"
+                className="text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white focus-ring p-2 rounded-lg"
                 aria-label="Toggle mobile menu"
               >
                 {isMobileMenuOpen ? (
@@ -160,14 +160,14 @@ export function Navigation() {
               onClick={() => setIsMobileMenuOpen(false)}
               className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 md:hidden"
             />
-            
+
             {/* Menu Panel */}
             <motion.div
               initial={{ opacity: 0, y: -20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="fixed top-16 left-4 right-4 bg-white rounded-2xl shadow-xl border border-neutral-200/50 z-50 md:hidden overflow-hidden"
+              className="fixed top-16 left-4 right-4 bg-white dark:bg-neutral-900 rounded-2xl shadow-xl border border-neutral-200/50 dark:border-neutral-700/50 z-50 md:hidden overflow-hidden"
             >
               <div className="py-2">
                 {navItems.map((item, index) => (
@@ -179,16 +179,16 @@ export function Navigation() {
                     onClick={() => scrollToSection(item.id)}
                     className={`w-full text-left px-6 py-4 text-base font-medium transition-all duration-200 ${
                       activeSection === item.id
-                        ? 'text-primary-600 bg-primary-50 border-r-2 border-primary-600'
-                        : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50'
+                        ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 border-r-2 border-primary-600 dark:border-primary-400'
+                        : 'text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800'
                     }`}
                   >
                     {item.label}
                   </motion.button>
                 ))}
-                
+
                 {/* Mobile CTA */}
-                <div className="px-6 py-4 border-t border-neutral-100">
+                <div className="px-6 py-4 border-t border-neutral-100 dark:border-neutral-800">
                   <motion.a
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

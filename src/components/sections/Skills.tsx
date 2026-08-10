@@ -36,7 +36,7 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="section-padding bg-white">
+    <section id="skills" className="section-padding bg-white dark:bg-neutral-900">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -63,10 +63,10 @@ export default function Skills() {
                   className="card card-hover p-6"
                 >
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center text-primary-600 flex-shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center text-primary-600 dark:text-primary-400 flex-shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-heading-sm text-gray-900">{category.name}</h3>
+                    <h3 className="text-heading-sm">{category.name}</h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {category.tools.map((tool) => (

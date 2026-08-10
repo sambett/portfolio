@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
@@ -7,12 +10,42 @@ import experiencesData from '../../data/experiences.json';
 const allExperiences = [...experiencesData.technical, ...experiencesData.volunteer];
 const countriesCount = new Set(allExperiences.map((exp) => exp.country)).size;
 
-const heroStats = [
-  { value: String(projectsData.projects.length), label: 'Shipped Projects' },
-  { value: 'K8s', label: 'Governed GPU Platform (Thesis)' },
-  { value: '2+', label: 'Years Building' },
-  { value: String(countriesCount), label: 'Countries Worked In' },
+const heroStats: { numeric?: number; suffix?: string; display?: string; label: string }[] = [
+  { numeric: projectsData.projects.length, label: 'Shipped Projects' },
+  { display: 'K8s', label: 'Governed GPU Platform (Thesis)' },
+  { numeric: 2, suffix: '+', label: 'Years Building' },
+  { numeric: countriesCount, label: 'Countries Worked In' },
 ];
+
+function AnimatedStat({ numeric, suffix = '', display, label }: { numeric?: number; suffix?: string; display?: string; label: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (numeric === undefined) return;
+    const duration = 1200;
+    let start: number | null = null;
+    let raf: number;
+
+    const step = (timestamp: number) => {
+      if (start === null) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      setCount(Math.round(progress * numeric));
+      if (progress < 1) raf = requestAnimationFrame(step);
+    };
+
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [numeric]);
+
+  return (
+    <div>
+      <div className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white tabular-nums">
+        {numeric !== undefined ? `${count}${suffix}` : display}
+      </div>
+      <div className="text-xs md:text-sm text-gray-500 dark:text-neutral-400 leading-snug mt-1">{label}</div>
+    </div>
+  );
+}
 
 export default function Hero() {
   const scrollToAbout = () => {
@@ -58,13 +91,27 @@ export default function Hero() {
   };
 
   return (
-    <section 
-      id="hero" 
-      className="min-h-screen bg-white flex items-center relative overflow-hidden"
+    <section
+      id="hero"
+      className="min-h-screen bg-white dark:bg-neutral-900 flex items-center relative overflow-hidden"
     >
       {/* Subtle background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-gray-50" />
-      
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-neutral-900 dark:via-neutral-900 dark:to-neutral-950" />
+
+      {/* Floating gradient orbs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          className="absolute -top-32 -left-32 w-96 h-96 bg-primary-300/25 dark:bg-primary-600/20 rounded-full blur-3xl"
+          animate={{ x: [0, 40, 0], y: [0, 30, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <motion.div
+          className="absolute top-1/3 -right-24 w-80 h-80 bg-blue-300/25 dark:bg-blue-600/15 rounded-full blur-3xl"
+          animate={{ x: [0, -30, 0], y: [0, 40, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      </div>
+
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
@@ -76,21 +123,21 @@ export default function Hero() {
           <div className="order-2 lg:order-1 space-y-8">
             <motion.div variants={itemVariants} className="space-y-6">
               <motion.h1
-                className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight"
+                className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 dark:text-white leading-tight"
                 style={{ letterSpacing: '-0.02em' }}
               >
                 Hello, I&apos;m{' '}
                 <motion.span
-                  className="text-blue-600 relative inline-block"
+                  className="text-blue-600 dark:text-blue-400 relative inline-block"
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 400, damping: 10 }}
                 >
                   Selma
                 </motion.span>
               </motion.h1>
-              
-              <motion.p 
-                className="text-xl sm:text-2xl text-gray-600 max-w-prose leading-relaxed"
+
+              <motion.p
+                className="text-xl sm:text-2xl text-gray-600 dark:text-neutral-300 max-w-prose leading-relaxed"
                 variants={itemVariants}
               >
                 MLOps Engineer who builds, deploys, and operates the
@@ -105,7 +152,7 @@ export default function Hero() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
-                  className="px-4 py-2 bg-gray-100 text-gray-700 text-sm font-medium rounded-full hover:bg-gray-200 transition-colors"
+                  className="px-4 py-2 bg-gray-100 dark:bg-neutral-800 text-gray-700 dark:text-neutral-200 text-sm font-medium rounded-full hover:bg-gray-200 dark:hover:bg-neutral-700 transition-colors"
                 >
                   {skill}
                 </motion.span>
@@ -117,7 +164,7 @@ export default function Hero() {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={scrollToAbout}
-                className="group bg-gray-900 text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-800 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+                className="group bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-4 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:shadow-primary-500/20"
               >
                 View My Work
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -127,7 +174,7 @@ export default function Hero() {
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 href="mailto:sbettaie56@gmail.com"
-                className="border-2 border-gray-900 text-gray-900 px-8 py-4 rounded-lg font-medium hover:bg-gray-900 hover:text-white transition-all duration-300 flex items-center justify-center gap-2"
+                className="border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300 flex items-center justify-center gap-2"
               >
                 Get In Touch
                 <Mail className="w-4 h-4" />
@@ -141,7 +188,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                className="text-gray-600 hover:text-gray-900 transition-colors"
+                className="text-gray-600 dark:text-neutral-400 hover:text-gray-900 dark:hover:text-white transition-colors"
                 aria-label="GitHub"
               >
                 <Github className="w-6 h-6" />
@@ -152,7 +199,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                className="text-gray-600 hover:text-gray-900 transition-colors"
+                className="text-gray-600 dark:text-neutral-400 hover:text-gray-900 dark:hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-6 h-6" />
@@ -161,7 +208,7 @@ export default function Hero() {
                 href="mailto:sbettaie56@gmail.com"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                className="text-gray-600 hover:text-gray-900 transition-colors"
+                className="text-gray-600 dark:text-neutral-400 hover:text-gray-900 dark:hover:text-white transition-colors"
                 aria-label="Email"
               >
                 <Mail className="w-6 h-6" />
@@ -170,13 +217,10 @@ export default function Hero() {
 
             <motion.div
               variants={itemVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-gray-200"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-gray-200 dark:border-neutral-800"
             >
               {heroStats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="text-2xl md:text-3xl font-bold text-gray-900">{stat.value}</div>
-                  <div className="text-xs md:text-sm text-gray-500 leading-snug mt-1">{stat.label}</div>
-                </div>
+                <AnimatedStat key={stat.label} {...stat} />
               ))}
             </motion.div>
           </div>
@@ -203,7 +247,7 @@ export default function Hero() {
                 {/* Subtle overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900/20 via-transparent to-transparent rounded-2xl" />
               </motion.div>
-              
+
               {/* Decorative elements */}
               <motion.div
                 initial={{ opacity: 0, scale: 0 }}
@@ -228,7 +272,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5, duration: 0.8 }}
         onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 hover:text-gray-600 transition-colors focus-ring"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 dark:text-neutral-500 hover:text-gray-600 dark:hover:text-neutral-300 transition-colors focus-ring"
         aria-label="Scroll to about section"
       >
         <motion.div
