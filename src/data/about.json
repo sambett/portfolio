@@ -1,8 +1,8 @@
 {
   "about": {
-    "bio": "I'm an MLOps engineer who builds, deploys, and operates the infrastructure AI systems run on — not just someone who plugs into AI/ML tools. Currently finishing my degree at the Faculty of Sciences of Sfax.",
+    "bio": "I'm an MLOps engineer who builds, deploys, and operates the infrastructure AI systems run on — not just someone who plugs into AI/ML tools. I graduated from the University of Sfax with a degree in Data Engineering.",
     "background": " Through international volunteering across Turkey, Morocco, and Tunisia, I’ve gained a deep appreciation for global challenges and the role technology can play in solving them. While I don’t have all the answers about climate or conservation, I know the environment makes me feel more alive. I’m still discovering how I can help protect it — even in small ways — because a healthier planet means healthier people, and I care deeply about both",
-    "education": "Computer Science & Communications, Faculty of Sciences of Sfax",
+    "education": "Data Engineering, University of Sfax",
     "location": "Monastir, Tunisia",
     "interests": [
       "MLOps & Cloud Infrastructure",
@@ -10,7 +10,7 @@
       "Global Health Technology",
       "Cross-Cultural Collaboration"
     ],
-    "personalNote": "When I'm not studying, you'll find me exploring new cultures through AIESEC volunteering, learning new languages, or planning my next international adventure. I'm driven by the belief that technology should serve humanity, not the other way around.",
+    "personalNote": "When I'm not building, you'll find me exploring new cultures through AIESEC volunteering, learning new languages, or planning my next international adventure. I'm driven by the belief that technology should serve humanity, not the other way around.",
     "updatedAt": "2024-08-05"
   }
 }
