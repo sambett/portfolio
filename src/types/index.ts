@@ -7,6 +7,8 @@ export interface Project {
   techStack: string[];
   githubUrl?: string;
   demoUrl?: string;
+  videoUrl?: string;
+  videoCaveat?: string;
   impact: string[];
   featured: boolean;
   createdAt: string;

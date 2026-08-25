@@ -8,7 +8,8 @@
       "category": "MLOps Engineer",
       "techStack": ["Kubernetes", "Kyverno", "JupyterHub", "KubeSpawner", "Longhorn", "GitLab OAuth", "FastAPI", "Flask", "Ansible", "Prometheus", "Grafana", "NVIDIA GPU"],
       "githubUrl": "https://github.com/sambett/AI-Workbench-as-a-Service",
-      "demoUrl": "https://youtu.be/sJ3FgZT5wu0",
+      "demoUrl": "",
+      "videoUrl": "https://www.youtube.com/embed/sJ3FgZT5wu0",
       "impact": [
         "🎓 Thesis project — on-premises Kubernetes platform turning a shared GPU cluster into a governed, self-service research environment",
         "🔐 GPU access capped and policy-enforced per pod via Kyverno at the admission layer, with a 40-minute idle-session timeout to reclaim idle GPUs",
@@ -28,7 +29,8 @@
       "category": "Data Engineering",
       "techStack": ["Apache Spark", "Delta Lake", "MinIO", "Trino", "Apache Superset", "Docker Compose", "scikit-learn", "Spark MLlib"],
       "githubUrl": "https://github.com/sambett/spotify",
-      "demoUrl": "https://youtu.be/O-z5IsLtaSk",
+      "demoUrl": "",
+      "videoUrl": "https://www.youtube.com/embed/O-z5IsLtaSk",
       "impact": [
         "🏗️ Bronze/Silver/Gold medallion pipeline: 4 raw tables (343MB) → 1 cleaned table → 23 analytics-ready Gold tables",
         "📊 5 analytics types built on the Gold layer (descriptive, diagnostic, predictive, prescriptive, cognitive)",
@@ -48,7 +50,8 @@
       "category": "AI Engineer",
       "techStack": ["Python", "Sentence Transformers", "ChromaDB", "Streamlit", "Docker", "Pandas", "NumPy"],
       "githubUrl": "https://github.com/sambett/North-Indian-Cuisine-Search-System",
-      "demoUrl": "https://youtu.be/oGl7WEDB8m8",
+      "demoUrl": "",
+      "videoUrl": "https://www.youtube.com/embed/oGl7WEDB8m8",
       "impact": [
         "🔍 Semantic search across 3,499 recipes (cleaned from 6,871 raw entries) with sub-second (0.416s avg) response times",
         "💻 CPU-only, ~1GB RAM — no GPU required, runs on standard hardware",
@@ -68,7 +71,8 @@
       "category": "AI Engineer",
       "techStack": ["Next.js", "Express.js", "DistilBERT", "MySQL", "Transformers.js"],
       "githubUrl": "https://github.com/sambett/twise-feedback",
-      "demoUrl": "https://youtu.be/h-hxOHiDYVg",
+      "demoUrl": "",
+      "videoUrl": "https://www.youtube.com/embed/h-hxOHiDYVg",
       "impact": [
         "🔒 Fully local sentiment analysis (DistilBERT) — no cloud API calls, built for a hackathon",
         "🎭 Multi-event support with an admin dashboard and per-event feedback forms",
@@ -88,6 +92,7 @@
       "techStack": ["TensorFlow", "Keras", "VGG16", "ResNet50", "OpenCV", "Python", "Streamlit"],
       "githubUrl": "https://github.com/sambett/leaf_classification",
       "demoUrl": "https://sambett.github.io/leaf/",
+      "videoUrl": "https://www.youtube.com/embed/bDs9qIJ9UgA",
       "impact": [
         "📊 98% test accuracy with VGG16 (partial-freezing) vs 62% for ResNet50 on the same 1,530-image dataset",
         "🔬 Evaluated beyond raw accuracy — confusion matrices, precision, recall, F1 — to account for class imbalance",
@@ -108,6 +113,8 @@
       "techStack": ["Python", "YOLOv8", "OpenCV", "Streamlit", "NumPy", "Pandas"],
       "githubUrl": "https://github.com/sambett/hamlet_detection",
       "demoUrl": "https://hamlet-detection.streamlit.app/",
+      "videoUrl": "https://www.youtube.com/embed/T-gm_P-z_O8",
+      "videoCaveat": "Overall mAP50 is 0.636 — dragged down by a known accuracy gap in the person-detection class.",
       "impact": [
         "🦺 Helmet detection at 95.7% mAP50, head detection at 92.8% mAP50 — the classes the safety check relies on",
         "⚠️ Person-class detection is a known weak spot (2.4% mAP50) — disclosed, not papered over with the higher-looking \"overall\" number",
@@ -128,6 +135,7 @@
       "techStack": ["FastAPI", "React", "TypeScript", "scikit-learn", "Pandas", "NLTK", "SciPy"],
       "githubUrl": "https://github.com/sambett/female-farmers-health-analysis",
       "demoUrl": "https://female-farmers-health-analysis.vercel.app/",
+      "videoUrl": "https://www.youtube.com/embed/Uk1ug97ZKUE",
       "impact": [
         "⚕️ Statistical risk modeling (PCA, MCA, ANOVA) plus a Random Forest predictor, delivered through a full-stack FastAPI + React/TypeScript dashboard",
         "📝 NLP text analysis of French-language agricultural interviews to extract structured risk factors",
@@ -147,7 +155,8 @@
       "category": "Software Engineer",
       "techStack": ["Spring Boot", "Java 21", "Angular 17", "MySQL", "JWT", "Docker", "TypeScript"],
       "githubUrl": "https://github.com/sambett/DocConnect-app",
-      "demoUrl": "https://www.youtube.com/watch?v=HEmzNXPbQMg&feature=youtu.be",
+      "demoUrl": "",
+      "videoUrl": "https://www.youtube.com/embed/HEmzNXPbQMg",
       "impact": [
         "🏫 Solves a real workflow problem: students no longer need to guess professor office-hours availability",
         "🔧 Multi-container Docker Compose deployment for one-command setup",
@@ -187,7 +196,8 @@
       "category": "Software Engineer",
       "techStack": ["Java 21", "Jersey", "MySQL", "React 18", "TypeScript", "Tailwind CSS", "Maven", "Vite"],
       "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://www.youtube.com/watch?v=DDn99701Zek",
+      "demoUrl": "",
+      "videoUrl": "https://www.youtube.com/embed/DDn99701Zek",
       "impact": [
         "🏠 Addresses $15+ billion student housing market challenge in the US",
         "🔍 Advanced search & filtering capabilities with real-time form validation",
@@ -207,7 +217,8 @@
       "category": "Computer Science Engineer",
       "techStack": ["Java", "Maven", "JUnit", "Mathematical Algorithms"],
       "githubUrl": "https://github.com/sambett",
-      "demoUrl": "https://www.youtube.com/watch?v=Q1RbJFvSERo",
+      "demoUrl": "",
+      "videoUrl": "https://www.youtube.com/embed/Q1RbJFvSERo",
       "impact": [
         "🧮 Multiple system resolution methods (direct & iterative) with performance optimization",
         "📚 Educational video tutorial creation for academic use",

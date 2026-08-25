@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ExternalLink, Github } from 'lucide-react';
 import { Project } from '../../types';
 import TechBadge from '../ui/TechBadge';
+import VideoEmbed from '../ui/VideoEmbed';
 import { EASE_OUT } from '../../hooks/useAnimations';
 
 interface FlagshipProjectCardProps {
@@ -71,6 +72,16 @@ export default function FlagshipProjectCard({ project, onClick }: FlagshipProjec
           )}
         </div>
       </div>
+
+      {project.videoUrl && (
+        <div className="mt-8 pt-6 border-t border-gray-800" onClick={(e) => e.stopPropagation()}>
+          <p className="text-label mb-4">Project Demo</p>
+          <VideoEmbed embedUrl={project.videoUrl} title={`${project.title} demo`} className="max-w-2xl" />
+          {project.videoCaveat && (
+            <p className="text-xs text-gray-500 mt-2 max-w-2xl">{project.videoCaveat}</p>
+          )}
+        </div>
+      )}
 
       <div className="mt-8 pt-6 border-t border-gray-800">
         <p className="text-label mb-4">System Architecture</p>

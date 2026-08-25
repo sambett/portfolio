@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, Star } from 'lucide-react';
 import { Project } from '../../types';
 import TechBadge from '../ui/TechBadge';
+import VideoEmbed from '../ui/VideoEmbed';
 import { EASE_OUT } from '../../hooks/useAnimations';
 
 interface ProjectCardProps {
@@ -86,6 +87,16 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
       <p className="text-gray-300 mb-4 line-clamp-2 leading-relaxed">
         {project.description}
       </p>
+
+      {/* Video Demo */}
+      {project.videoUrl && (
+        <div className="mb-4" onClick={(e) => e.stopPropagation()}>
+          <VideoEmbed embedUrl={project.videoUrl} title={`${project.title} demo`} />
+          {project.videoCaveat && (
+            <p className="text-xs text-gray-500 mt-2">{project.videoCaveat}</p>
+          )}
+        </div>
+      )}
 
       {/* Tech Stack */}
       <div className="flex flex-wrap gap-2 mb-4">
