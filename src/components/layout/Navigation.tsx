@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useMagnetic } from '../../hooks/useMagnetic';
 
 const navItems = [
   { id: 'hero', label: 'Home' },
@@ -18,6 +19,7 @@ export function Navigation() {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const magneticHireMe = useMagnetic<HTMLAnchorElement>();
 
   // Auto-hide navigation on scroll
   useEffect(() => {
@@ -120,12 +122,15 @@ export function Navigation() {
             {/* CTA Button */}
             <div className="hidden md:block">
               <motion.a
+                ref={magneticHireMe.ref}
+                onMouseMove={magneticHireMe.onMouseMove}
+                onMouseLeave={magneticHireMe.onMouseLeave}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 href="mailto:sbettaie56@gmail.com"
                 className="btn btn-primary focus-ring"
               >
-                Hire Me
+                <span style={magneticHireMe.style} className="inline-block">Hire Me</span>
               </motion.a>
             </div>
 

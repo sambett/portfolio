@@ -632,6 +632,47 @@ body {
 }
 
 /* ============================================================================
+   CUSTOM CURSOR (desktop only - mounted/gated in CustomCursor.tsx)
+============================================================================ */
+
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-600);
+}
+
+.cursor-ring {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border: 1.5px solid var(--color-primary-500);
+  border-radius: var(--radius-full);
+  transition: transform 200ms ease, opacity 200ms ease, border-color 200ms ease;
+}
+
+.cursor-ring.cursor-ring-hover {
+  transform: scale(1.5);
+  opacity: 0.85;
+}
+
+/* ============================================================================
    UTILITY CLASSES
 ============================================================================ */
 

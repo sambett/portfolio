@@ -9,6 +9,25 @@ import { useEffect, useRef, useState } from 'react';
 export const EASE_OUT: [number, number, number, number] = [0.25, 1, 0.5, 1];
 
 /**
+ * Tracks the user's OS-level prefers-reduced-motion setting, live.
+ * Used to gate JS-driven effects that framer-motion's MotionConfig can't reach
+ * (custom cursor, magnetic buttons).
+ */
+export function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mql.matches);
+    const handler = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mql.addEventListener('change', handler);
+    return () => mql.removeEventListener('change', handler);
+  }, []);
+
+  return reduced;
+}
+
+/**
  * Custom hook for easy animation management
  * Provides intersection observer for scroll-triggered animations
  */

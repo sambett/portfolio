@@ -6,6 +6,8 @@ import { ChevronDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
 import projectsData from '../../data/projects.json';
 import experiencesData from '../../data/experiences.json';
+import { useAnimations } from '../../hooks/useAnimations';
+import { useMagnetic } from '../../hooks/useMagnetic';
 
 const allExperiences = [...experiencesData.technical, ...experiencesData.volunteer];
 const countriesCount = new Set(allExperiences.map((exp) => exp.country)).size;
@@ -17,11 +19,15 @@ const heroStats: { numeric?: number; suffix?: string; display?: string; label: s
   { numeric: countriesCount, label: 'Countries Worked In' },
 ];
 
+// Ease-out cubic: fast start, gentle settle into the final count.
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
 function AnimatedStat({ numeric, suffix = '', display, label }: { numeric?: number; suffix?: string; display?: string; label: string }) {
   const [count, setCount] = useState(0);
+  const { ref, isVisible } = useAnimations<HTMLDivElement>();
 
   useEffect(() => {
-    if (numeric === undefined) return;
+    if (numeric === undefined || !isVisible) return;
     const duration = 1200;
     let start: number | null = null;
     let raf: number;
@@ -29,16 +35,16 @@ function AnimatedStat({ numeric, suffix = '', display, label }: { numeric?: numb
     const step = (timestamp: number) => {
       if (start === null) start = timestamp;
       const progress = Math.min((timestamp - start) / duration, 1);
-      setCount(Math.round(progress * numeric));
+      setCount(Math.round(easeOutCubic(progress) * numeric));
       if (progress < 1) raf = requestAnimationFrame(step);
     };
 
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [numeric]);
+  }, [numeric, isVisible]);
 
   return (
-    <div>
+    <div ref={ref}>
       <div className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white tabular-nums">
         {numeric !== undefined ? `${count}${suffix}` : display}
       </div>
@@ -48,6 +54,9 @@ function AnimatedStat({ numeric, suffix = '', display, label }: { numeric?: numb
 }
 
 export default function Hero() {
+  const magneticPrimary = useMagnetic<HTMLButtonElement>();
+  const magneticSecondary = useMagnetic<HTMLAnchorElement>();
+
   const scrollToAbout = () => {
     const element = document.getElementById('about');
     if (element) {
@@ -161,23 +170,33 @@ export default function Hero() {
 
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
               <motion.button
+                ref={magneticPrimary.ref}
+                onMouseMove={magneticPrimary.onMouseMove}
+                onMouseLeave={magneticPrimary.onMouseLeave}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={scrollToAbout}
                 className="group bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-4 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:shadow-primary-500/20"
               >
-                View My Work
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <span style={magneticPrimary.style} className="inline-flex items-center gap-2">
+                  View My Work
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
               </motion.button>
 
               <motion.a
+                ref={magneticSecondary.ref}
+                onMouseMove={magneticSecondary.onMouseMove}
+                onMouseLeave={magneticSecondary.onMouseLeave}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 href="mailto:sbettaie56@gmail.com"
                 className="border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300 flex items-center justify-center gap-2"
               >
-                Get In Touch
-                <Mail className="w-4 h-4" />
+                <span style={magneticSecondary.style} className="inline-flex items-center gap-2">
+                  Get In Touch
+                  <Mail className="w-4 h-4" />
+                </span>
               </motion.a>
             </motion.div>
 

@@ -49,8 +49,8 @@ export default function VideoEmbed({ embedUrl, title, className = '' }: VideoEmb
               className="w-full h-full object-cover"
             />
           )}
-          <span className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-            <span className="w-14 h-14 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+          <span className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-150 flex items-center justify-center">
+            <span className="w-14 h-14 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center shadow-lg transition-transform duration-150 group-hover:scale-110">
               <Play className="w-6 h-6 text-gray-900 fill-current ml-0.5" />
             </span>
           </span>

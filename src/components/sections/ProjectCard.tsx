@@ -26,10 +26,11 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5, delay: Math.min(index, 5) * 0.08, ease: EASE_OUT }}
       onClick={handleCardClick}
-      className="project-card h-full flex flex-col bg-gray-900 rounded-xl p-6 cursor-pointer border border-gray-800 hover:border-gray-600 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group"
+      className="project-card h-full flex flex-col bg-gray-900 rounded-xl p-6 cursor-pointer border border-gray-800 hover:border-gray-600 hover:shadow-2xl transition-[border-color,box-shadow] duration-200 group"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {

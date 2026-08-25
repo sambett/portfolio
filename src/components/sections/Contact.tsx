@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Mail, Linkedin, Github, MapPin, Download, FileText } from 'lucide-react';
 import { useState } from 'react';
+import { useMagnetic } from '../../hooks/useMagnetic';
 
 type CvVariant = 'mlops' | 'ai';
 
@@ -20,6 +21,14 @@ const CV_FILES: Record<CvVariant, { file: string; filename: string; label: strin
 export default function Contact() {
   const [downloading, setDownloading] = useState<CvVariant | null>(null);
   const [downloadStatus, setDownloadStatus] = useState<{ variant: CvVariant; status: 'success' | 'error' } | null>(null);
+
+  // One magnetic-hover instance per CV button - CV_FILES has a fixed, known set of keys.
+  const magneticMlops = useMagnetic<HTMLButtonElement>();
+  const magneticAi = useMagnetic<HTMLButtonElement>();
+  const magneticByVariant: Record<CvVariant, ReturnType<typeof useMagnetic<HTMLButtonElement>>> = {
+    mlops: magneticMlops,
+    ai: magneticAi,
+  };
 
   const handleDownloadCV = async (variant: CvVariant) => {
     setDownloading(variant);
@@ -223,9 +232,13 @@ export default function Contact() {
                     {(Object.keys(CV_FILES) as CvVariant[]).map((variant) => {
                       const isDownloading = downloading === variant;
                       const status = downloadStatus?.variant === variant ? downloadStatus.status : null;
+                      const magnetic = magneticByVariant[variant];
                       return (
                         <motion.button
                           key={variant}
+                          ref={magnetic.ref}
+                          onMouseMove={magnetic.onMouseMove}
+                          onMouseLeave={magnetic.onMouseLeave}
                           onClick={() => handleDownloadCV(variant)}
                           disabled={isDownloading}
                           whileHover={{ scale: isDownloading ? 1 : 1.02 }}
@@ -240,34 +253,36 @@ export default function Contact() {
                               : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 hover:scale-105'
                           }`}
                         >
-                          {isDownloading ? (
-                            <>
-                              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                              Preparing...
-                            </>
-                          ) : status === 'success' ? (
-                            <>
-                              <motion.div
-                                initial={{ scale: 0 }}
-                                animate={{ scale: 1, rotate: 360 }}
-                                transition={{ duration: 0.5 }}
-                                className="w-5 h-5 text-white"
-                              >
-                                ✓
-                              </motion.div>
-                              Downloaded!
-                            </>
-                          ) : status === 'error' ? (
-                            <>
-                              <div className="w-5 h-5 text-white">✗</div>
-                              Failed
-                            </>
-                          ) : (
-                            <>
-                              <Download className="w-5 h-5" />
-                              {CV_FILES[variant].label}
-                            </>
-                          )}
+                          <span style={magnetic.style} className="inline-flex items-center justify-center gap-2">
+                            {isDownloading ? (
+                              <>
+                                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                Preparing...
+                              </>
+                            ) : status === 'success' ? (
+                              <>
+                                <motion.div
+                                  initial={{ scale: 0 }}
+                                  animate={{ scale: 1, rotate: 360 }}
+                                  transition={{ duration: 0.5 }}
+                                  className="w-5 h-5 text-white"
+                                >
+                                  ✓
+                                </motion.div>
+                                Downloaded!
+                              </>
+                            ) : status === 'error' ? (
+                              <>
+                                <div className="w-5 h-5 text-white">✗</div>
+                                Failed
+                              </>
+                            ) : (
+                              <>
+                                <Download className="w-5 h-5" />
+                                {CV_FILES[variant].label}
+                              </>
+                            )}
+                          </span>
                         </motion.button>
                       );
                     })}

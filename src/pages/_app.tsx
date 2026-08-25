@@ -1,10 +1,11 @@
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
+import { MotionConfig } from 'framer-motion';
 import '../styles/globals.css';
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Head>
         <title>Selma Bettaieb - MLOps Engineer</title>
         <meta name="description" content="MLOps Engineer who builds, deploys, and operates AI infrastructure - Kubernetes platforms, data pipelines, and applied AI systems." />
@@ -30,6 +31,6 @@ export default function App({ Component, pageProps }: AppProps) {
         <link rel="manifest" href="/manifest.json" />
       </Head>
       <Component {...pageProps} />
-    </>
+    </MotionConfig>
   );
 }

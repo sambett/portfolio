@@ -26,11 +26,12 @@ function ExperienceEntry({ exp, index }: { exp: ExperienceType; index: number })
   const embedUrl = exp.videoUrl ? getYouTubeEmbedUrl(exp.videoUrl) : null;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: EASE_OUT }}
-      viewport={{ once: true }}
-      className="grid lg:grid-cols-3 gap-8 items-start py-10 first:pt-0 last:pb-0"
+      whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
+      transition={{ duration: 0.4, delay: index * 0.09, ease: EASE_OUT }}
+      viewport={{ once: true, margin: '-60px' }}
+      className="grid lg:grid-cols-3 gap-8 items-start py-10 px-4 -mx-4 sm:px-6 sm:-mx-6 first:pt-0 last:pb-0 rounded-2xl transition-[background-color,box-shadow] duration-200 hover:shadow-lg hover:bg-gray-50 dark:hover:bg-neutral-800/50"
     >
       <div className="flex lg:flex-col items-center lg:items-start gap-4 lg:gap-3 text-sm text-gray-500 dark:text-neutral-400">
         <div className="w-11 h-11 rounded-full bg-primary-50 dark:bg-primary-500/10 flex items-center justify-center text-primary-600 dark:text-primary-400 flex-shrink-0">

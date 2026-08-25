@@ -3,6 +3,7 @@ import { GetStaticProps } from 'next';
 import { Navigation } from '../components/layout/Navigation';
 import { ThemeToggle } from '../components/layout/ThemeToggle';
 import { ScrollProgress } from '../components/layout/ScrollProgress';
+import { CustomCursor } from '../components/ui/CustomCursor';
 import Hero from '../components/sections/Hero';
 import { About } from '../components/sections/About';
 import { Experience } from '../components/sections/Experience';
@@ -21,6 +22,7 @@ export default function Home({ projects: _projects, technicalExperiences, volunt
   return (
     <main className="scroll-smooth-offset">
       <ScrollProgress />
+      <CustomCursor />
       <Navigation />
       <ThemeToggle />
       <Hero />

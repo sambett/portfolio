@@ -21,6 +21,7 @@ export default function FlagshipProjectCard({ project, onClick }: FlagshipProjec
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.6, ease: EASE_OUT }}
       onClick={onClick}
@@ -33,7 +34,7 @@ export default function FlagshipProjectCard({ project, onClick }: FlagshipProjec
         }
       }}
       aria-label={`View details for ${project.title}`}
-      className="mb-10 cursor-pointer rounded-2xl border-2 border-blue-500/30 bg-gradient-to-br from-blue-950/40 via-gray-900 to-indigo-950/30 p-6 md:p-10 hover:border-blue-400/50 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 group focus-ring"
+      className="mb-10 cursor-pointer rounded-2xl border-2 border-blue-500/30 bg-gradient-to-br from-blue-950/40 via-gray-900 to-indigo-950/30 p-6 md:p-10 hover:border-blue-400/50 hover:shadow-2xl transition-[border-color,box-shadow] duration-200 group focus-ring"
     >
       <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 text-blue-300 text-xs font-semibold uppercase tracking-wide rounded-full mb-6">
         Flagship Project
