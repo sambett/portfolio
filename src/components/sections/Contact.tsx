@@ -1,68 +1,7 @@
 import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, MapPin, Download, FileText } from 'lucide-react';
-import { useState } from 'react';
-import { useMagnetic } from '../../hooks/useMagnetic';
-
-type CvVariant = 'data' | 'mlops' | 'ai';
-
-const CV_FILES: Record<CvVariant, { file: string; filename: string; label: string }> = {
-  data: {
-    file: '/Selma_Bettaieb_Data_Engineer_CV.pdf',
-    filename: 'Selma_Bettaieb_Data_Engineer_CV.pdf',
-    label: 'Data Engineer CV',
-  },
-  mlops: {
-    file: '/Selma_Bettaieb_MLOps_CV.pdf',
-    filename: 'Selma_Bettaieb_MLOps_CV.pdf',
-    label: 'MLOps Engineer CV',
-  },
-  ai: {
-    file: '/Selma_Bettaieb_AiMl_CV.pdf',
-    filename: 'Selma_Bettaieb_AiMl_CV.pdf',
-    label: 'AI Engineer CV',
-  },
-};
+import { Mail, Phone, Linkedin, Github, MapPin } from 'lucide-react';
 
 export default function Contact() {
-  const [downloading, setDownloading] = useState<CvVariant | null>(null);
-  const [downloadStatus, setDownloadStatus] = useState<{ variant: CvVariant; status: 'success' | 'error' } | null>(null);
-
-  // One magnetic-hover instance per CV button - CV_FILES has a fixed, known set of keys.
-  const magneticData = useMagnetic<HTMLButtonElement>();
-  const magneticMlops = useMagnetic<HTMLButtonElement>();
-  const magneticAi = useMagnetic<HTMLButtonElement>();
-  const magneticByVariant: Record<CvVariant, ReturnType<typeof useMagnetic<HTMLButtonElement>>> = {
-    data: magneticData,
-    mlops: magneticMlops,
-    ai: magneticAi,
-  };
-
-  const handleDownloadCV = async (variant: CvVariant) => {
-    setDownloading(variant);
-    setDownloadStatus(null);
-
-    // Download CV with success animation
-    try {
-      await new Promise(resolve => setTimeout(resolve, 800)); // Brief loading for UX
-
-      // Create and trigger download
-      const { file, filename } = CV_FILES[variant];
-      const link = document.createElement('a');
-      link.href = file;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      setDownloadStatus({ variant, status: 'success' });
-    } catch {
-      setDownloadStatus({ variant, status: 'error' });
-    } finally {
-      setDownloading(null);
-      setTimeout(() => setDownloadStatus(null), 4000);
-    }
-  };
-
   const contactLinks = [
     {
       icon: Mail,
@@ -76,6 +15,13 @@ export default function Contact() {
       label: 'Alternate Email',
       value: 'sbettaie56@gmail.com',
       href: 'mailto:sbettaie56@gmail.com',
+      color: 'text-blue-600 hover:text-blue-700'
+    },
+    {
+      icon: Phone,
+      label: 'Phone',
+      value: '+216 50 164 963',
+      href: 'tel:+21650164963',
       color: 'text-blue-600 hover:text-blue-700'
     },
     {
@@ -145,7 +91,7 @@ export default function Contact() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="max-w-4xl mx-auto">
             {/* Contact Information */}
             <motion.div variants={itemVariants} className="space-y-8">
               <div className="card surface-subtle p-8">
@@ -157,7 +103,7 @@ export default function Contact() {
                   My projects are on GitHub, and I&apos;m always happy to talk.
                 </p>
 
-                <div className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {contactLinks.map((link, index) => (
                     <motion.div
                       key={link.label}
@@ -175,8 +121,7 @@ export default function Contact() {
                         {link.href ? (
                           <a
                             href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                             className={`${link.color} transition-colors font-medium focus-ring`}
                           >
                             {link.value}
@@ -206,130 +151,6 @@ export default function Contact() {
                     Interested in remote, hybrid, or on-site positions.
                   </p>
                 </motion.div>
-              </div>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.div variants={itemVariants}>
-              <div className="card p-8 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-500/10 dark:to-indigo-500/10 border border-blue-100 dark:border-blue-500/20">
-                <div className="text-center mb-8">
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ duration: 0.3 }}
-                    className="w-20 h-20 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg"
-                  >
-                    <FileText className="w-10 h-10 text-white" />
-                  </motion.div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">Download My CV</h3>
-                  <p className="text-gray-600 dark:text-neutral-300 mb-6 max-w-md mx-auto">
-                    Same experience, different emphasis — pick the CV that matches the role
-                    you&apos;re looking to fill.
-                  </p>
-
-                  <div className="flex flex-wrap justify-center gap-2 mb-8 text-xs">
-                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-full font-medium">Data Engineering</span>
-                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-full font-medium">MLOps</span>
-                    <span className="px-3 py-1 bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 rounded-full font-medium">Applied AI</span>
-                    <span className="px-3 py-1 bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 rounded-full font-medium">Full-Stack Dev</span>
-                    <span className="px-3 py-1 bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 rounded-full font-medium">Global Experience</span>
-                  </div>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {(Object.keys(CV_FILES) as CvVariant[]).map((variant) => {
-                      const isDownloading = downloading === variant;
-                      const status = downloadStatus?.variant === variant ? downloadStatus.status : null;
-                      const magnetic = magneticByVariant[variant];
-                      return (
-                        <motion.button
-                          key={variant}
-                          ref={magnetic.ref}
-                          style={variant === 'data' ? { gridColumn: '1 / -1' } : undefined}
-                          onMouseMove={magnetic.onMouseMove}
-                          onMouseLeave={magnetic.onMouseLeave}
-                          onClick={() => handleDownloadCV(variant)}
-                          disabled={isDownloading}
-                          whileHover={{ scale: isDownloading ? 1 : 1.02 }}
-                          whileTap={{ scale: isDownloading ? 1 : 0.98 }}
-                          className={`flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold text-base transition-all focus-ring shadow-lg hover:shadow-xl ${
-                            isDownloading
-                              ? 'bg-blue-400 text-white cursor-not-allowed'
-                              : status === 'success'
-                              ? 'bg-green-500 text-white scale-105'
-                              : status === 'error'
-                              ? 'bg-red-500 text-white'
-                              : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 hover:scale-105'
-                          }`}
-                        >
-                          <span style={magnetic.style} className="inline-flex items-center justify-center gap-2">
-                            {isDownloading ? (
-                              <>
-                                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                Preparing...
-                              </>
-                            ) : status === 'success' ? (
-                              <>
-                                <motion.div
-                                  initial={{ scale: 0 }}
-                                  animate={{ scale: 1, rotate: 360 }}
-                                  transition={{ duration: 0.5 }}
-                                  className="w-5 h-5 text-white"
-                                >
-                                  ✓
-                                </motion.div>
-                                Downloaded!
-                              </>
-                            ) : status === 'error' ? (
-                              <>
-                                <div className="w-5 h-5 text-white">✗</div>
-                                Failed
-                              </>
-                            ) : (
-                              <>
-                                <Download className="w-5 h-5" />
-                                {CV_FILES[variant].label}
-                              </>
-                            )}
-                          </span>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
-
-                  {downloadStatus?.status === 'success' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      className="bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 rounded-xl p-6 text-center"
-                    >
-                      <motion.div
-                        animate={{ rotate: [0, -10, 10, 0] }}
-                        transition={{ duration: 0.5 }}
-                        className="text-3xl mb-3"
-                      >
-                        📄✨
-                      </motion.div>
-                      <p className="text-green-700 dark:text-green-400 font-bold text-lg mb-2">
-                        {CV_FILES[downloadStatus.variant].label} Downloaded!
-                      </p>
-                      <p className="text-green-600 dark:text-green-400/80">
-                        Thanks for your interest! Feel free to reach out via email or LinkedIn.
-                      </p>
-                    </motion.div>
-                  )}
-
-                  {downloadStatus?.status === 'error' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="text-red-600 dark:text-red-400 text-center bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl p-4"
-                    >
-                      <p className="font-medium mb-1">Download failed!</p>
-                      <p className="text-sm">Please try again or email me directly for my CV.</p>
-                    </motion.div>
-                  )}
-                </div>
               </div>
             </motion.div>
           </div>

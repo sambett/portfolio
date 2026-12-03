@@ -7,7 +7,6 @@ import { EASE_OUT } from '../../hooks/useAnimations';
 
 interface ExperienceProps {
   technicalExperiences: ExperienceType[];
-  volunteerExperiences: ExperienceType[];
 }
 
 function getYouTubeEmbedUrl(url: string): string | null {
@@ -22,7 +21,7 @@ function getYouTubeEmbedUrl(url: string): string | null {
   }
 }
 
-function ExperienceEntry({ exp, index }: { exp: ExperienceType; index: number }) {
+export function ExperienceEntry({ exp, index }: { exp: ExperienceType; index: number }) {
   const embedUrl = exp.videoUrl ? getYouTubeEmbedUrl(exp.videoUrl) : null;
   return (
     <motion.div
@@ -75,7 +74,7 @@ function ExperienceEntry({ exp, index }: { exp: ExperienceType; index: number })
   );
 }
 
-export function Experience({ technicalExperiences, volunteerExperiences }: ExperienceProps) {
+export function Experience({ technicalExperiences }: ExperienceProps) {
   return (
     <section id="experience" className="min-h-screen bg-white dark:bg-neutral-900 flex items-center">
       <div className="max-w-6xl mx-auto px-6 section-padding">
@@ -90,37 +89,9 @@ export function Experience({ technicalExperiences, volunteerExperiences }: Exper
         </motion.h2>
 
         {technicalExperiences.length > 0 && (
-          <div className="mb-20">
-            <motion.h3
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE_OUT }}
-              viewport={{ once: true }}
-              className="text-label text-primary-600 dark:text-primary-400 mb-8 text-center"
-            >
-              Technical Experience
-            </motion.h3>
+          <div>
             <div className="divide-y divide-gray-100 dark:divide-neutral-800">
               {technicalExperiences.map((exp, index) => (
-                <ExperienceEntry key={exp.id} exp={exp} index={index} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {volunteerExperiences.length > 0 && (
-          <div>
-            <motion.h3
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE_OUT }}
-              viewport={{ once: true }}
-              className="text-label mb-8 text-center"
-            >
-              Global &amp; Volunteer Experience
-            </motion.h3>
-            <div className="divide-y divide-gray-100 dark:divide-neutral-800">
-              {volunteerExperiences.map((exp, index) => (
                 <ExperienceEntry key={exp.id} exp={exp} index={index} />
               ))}
             </div>
