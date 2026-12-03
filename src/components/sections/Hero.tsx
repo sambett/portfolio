@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
+import { FloatingIcons } from '../ui/FloatingIcons';
 import projectsData from '../../data/projects.json';
 import experiencesData from '../../data/experiences.json';
 import { useAnimations } from '../../hooks/useAnimations';
@@ -266,6 +267,9 @@ export default function Hero() {
                 {/* Subtle overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900/20 via-transparent to-transparent rounded-2xl" />
               </motion.div>
+
+              {/* Floating chips: data storage, pipelines, Kubernetes */}
+              <FloatingIcons />
 
               {/* Decorative elements */}
               <motion.div
