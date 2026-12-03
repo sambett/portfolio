@@ -1,13 +1,25 @@
 import { motion } from 'framer-motion';
-import { Mail, Phone, Linkedin, Github, MapPin } from 'lucide-react';
+import { Mail, Phone, Linkedin, Github, MapPin, type LucideIcon } from 'lucide-react';
+import { CopyButton } from '../ui/CopyButton';
+
+interface ContactLink {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  href: string | null;
+  color: string;
+  /** Show a "Copy" button next to the value. */
+  copyable?: boolean;
+}
 
 export default function Contact() {
-  const contactLinks = [
+  const contactLinks: ContactLink[] = [
     {
       icon: Mail,
       label: 'Email',
       value: 'selmabettaieb9@gmail.com',
       href: 'mailto:selmabettaieb9@gmail.com',
+      copyable: true,
       color: 'text-blue-600 hover:text-blue-700'
     },
     {
@@ -15,6 +27,7 @@ export default function Contact() {
       label: 'Alternate Email',
       value: 'sbettaie56@gmail.com',
       href: 'mailto:sbettaie56@gmail.com',
+      copyable: true,
       color: 'text-blue-600 hover:text-blue-700'
     },
     {
@@ -119,13 +132,18 @@ export default function Contact() {
                       <div>
                         <div className="text-label mb-1">{link.label}</div>
                         {link.href ? (
-                          <a
-                            href={link.href}
-                            {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                            className={`${link.color} transition-colors font-medium focus-ring`}
-                          >
-                            {link.value}
-                          </a>
+                          <div className="flex flex-wrap items-center gap-x-2">
+                            <a
+                              href={link.href}
+                              {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                              className={`${link.color} transition-colors font-medium focus-ring`}
+                            >
+                              {link.value}
+                            </a>
+                            {link.copyable && (
+                              <CopyButton value={link.value} label="email address" />
+                            )}
+                          </div>
                         ) : (
                           <div className="text-gray-900 dark:text-white font-medium">{link.value}</div>
                         )}
