@@ -1,9 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
+import { SceneMount } from '../three/SceneMount';
 import { Experience as ExperienceType } from '../../types';
 import { EASE_OUT } from '../../hooks/useAnimations';
 import { ExperienceEntry } from './Experience';
+
+const JourneyGlobe = dynamic(() => import('../three/JourneyGlobe'), { ssr: false });
 
 interface VolunteeringProps {
   volunteerExperiences: ExperienceType[];
@@ -29,6 +33,16 @@ export function Volunteering({ volunteerExperiences }: VolunteeringProps) {
             I&apos;m working with.
           </p>
         </motion.div>
+
+        {/* 3D: arcs from Monastir to the places AIESEC took me */}
+        <div className="mb-16 flex flex-col items-center">
+          <SceneMount className="w-full max-w-sm aspect-square">
+            {(active) => <JourneyGlobe active={active} />}
+          </SceneMount>
+          <p className="text-label mt-2 text-center">
+            Monastir → Turkey · Morocco · India
+          </p>
+        </div>
 
         <div className="divide-y divide-gray-100 dark:divide-neutral-800">
           {volunteerExperiences.map((exp, index) => (

@@ -4,10 +4,14 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
+import { SceneMount } from '../three/SceneMount';
 import projectsData from '../../data/projects.json';
 import experiencesData from '../../data/experiences.json';
 import { useAnimations } from '../../hooks/useAnimations';
 import { useMagnetic } from '../../hooks/useMagnetic';
+
+const MedallionRings = dynamic(() => import('../three/MedallionRings'), { ssr: false });
 
 const allExperiences = [...experiencesData.technical, ...experiencesData.volunteer];
 const countriesCount = new Set(allExperiences.map((exp) => exp.country)).size;
@@ -250,6 +254,11 @@ export default function Hero() {
               variants={imageVariants}
               className="relative"
             >
+              {/* 3D: Bronze → Silver → Gold rings orbiting behind the photo */}
+              <SceneMount className="absolute -inset-[30%] pointer-events-none">
+                {(active) => <MedallionRings active={active} />}
+              </SceneMount>
+
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300, damping: 10 }}
