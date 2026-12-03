@@ -147,13 +147,14 @@ export default function Hero() {
                 className="text-xl sm:text-2xl text-gray-600 dark:text-neutral-300 max-w-prose leading-relaxed"
                 variants={itemVariants}
               >
-                Data Engineer who builds pipelines end to end — from Spark and
-                Delta Lake to the models and Kubernetes platforms that use the data.
+                Data Engineer working across the whole path data takes: preparing it,
+                training ML and deep learning models on it, and deploying them on
+                infrastructure I build.
               </motion.p>
             </motion.div>
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-3">
-              {['Data Pipelines', 'Spark & Delta Lake', 'ML & Deep Learning', 'Kubernetes & MLOps'].map((skill, index) => (
+              {['Data Pipelines & Preprocessing', 'Spark & Delta Lake', 'Machine Learning & Deep Learning', 'Kubernetes & MLOps'].map((skill, index) => (
                 <motion.span
                   key={skill}
                   initial={{ opacity: 0, scale: 0.8 }}
