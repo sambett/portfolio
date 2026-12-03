@@ -39,7 +39,6 @@ export function FloatingIcons() {
         <motion.div
           key={label}
           aria-hidden="true"
-          title={label}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1, y: [0, -FLOAT.distance, 0] }}
           transition={{
