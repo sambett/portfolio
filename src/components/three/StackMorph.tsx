@@ -1,10 +1,10 @@
 'use client';
 
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { getDotTexture } from './dotTexture';
-import { usePrefersReducedMotion } from '../../hooks/useAnimations';
+import { SceneCanvas } from './SceneCanvas';
 
 /**
  * Stack morph — one cloud of particles that keeps reshaping into the stages of
@@ -157,24 +157,20 @@ function Cloud({ animate, onStage }: { animate: boolean; onStage: (i: number) =>
   );
 }
 
-export default function StackMorph({ active, onStage }: { active: boolean; onStage: (i: number) => void }) {
-  const reduced = usePrefersReducedMotion();
-  const [ready, setReady] = useState(false);
-  const animate = active && !reduced;
+interface StackMorphProps {
+  active: boolean;
+  /** Called with the index of the shape currently shown (see MORPH_STAGES). */
+  onStage: (index: number) => void;
+}
 
+export default function StackMorph({ active, onStage }: StackMorphProps) {
   return (
-    <Canvas
+    <SceneCanvas
+      active={active}
       camera={{ position: MORPH_CONFIG.camera, fov: MORPH_CONFIG.fov }}
-      dpr={[1, 1.75]}
-      gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-      frameloop={animate ? 'always' : 'demand'}
-      onCreated={({ camera }) => {
-        camera.lookAt(0, 0, 0);
-        setReady(true);
-      }}
-      style={{ opacity: ready ? 1 : 0, transition: 'opacity 900ms ease', pointerEvents: 'none' }}
+      onCreated={({ camera }) => camera.lookAt(0, 0, 0)}
     >
-      <Cloud animate={animate} onStage={onStage} />
-    </Canvas>
+      {(animate) => <Cloud animate={animate} onStage={onStage} />}
+    </SceneCanvas>
   );
 }

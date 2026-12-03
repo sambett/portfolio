@@ -1,10 +1,10 @@
 'use client';
 
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { getDotTexture } from './dotTexture';
-import { usePrefersReducedMotion } from '../../hooks/useAnimations';
+import { SceneCanvas } from './SceneCanvas';
 
 /**
  * Project constellation — every project is a point in a little "embedding space",
@@ -182,29 +182,19 @@ function Space({
   );
 }
 
-export default function ProjectConstellation({
-  active,
-  projects,
-  selectedCategory,
-}: {
+interface ProjectConstellationProps {
   active: boolean;
   projects: ConstellationProject[];
   selectedCategory: string;
-}) {
-  const reduced = usePrefersReducedMotion();
-  const [ready, setReady] = useState(false);
-  const animate = active && !reduced;
+}
 
+export default function ProjectConstellation({ active, projects, selectedCategory }: ProjectConstellationProps) {
   return (
-    <Canvas
+    <SceneCanvas
+      active={active}
       camera={{ position: [0, 0, CONSTELLATION_CONFIG.cameraZ], fov: CONSTELLATION_CONFIG.fov }}
-      dpr={[1, 1.75]}
-      gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-      frameloop={animate ? 'always' : 'demand'}
-      onCreated={() => setReady(true)}
-      style={{ opacity: ready ? 1 : 0, transition: 'opacity 900ms ease', pointerEvents: 'none' }}
     >
-      <Space projects={projects} selectedCategory={selectedCategory} animate={animate} />
-    </Canvas>
+      {(animate) => <Space projects={projects} selectedCategory={selectedCategory} animate={animate} />}
+    </SceneCanvas>
   );
 }

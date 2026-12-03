@@ -1,10 +1,10 @@
 'use client';
 
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useMemo, useRef, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { getDotTexture } from './dotTexture';
-import { usePrefersReducedMotion } from '../../hooks/useAnimations';
+import { SceneCanvas } from './SceneCanvas';
 
 /**
  * Journey globe — a dotted Earth with arcs from home (Monastir) to the places
@@ -146,20 +146,9 @@ function Globe({ animate }: { animate: boolean }) {
 }
 
 export default function JourneyGlobe({ active }: { active: boolean }) {
-  const reduced = usePrefersReducedMotion();
-  const [ready, setReady] = useState(false);
-  const animate = active && !reduced;
-
   return (
-    <Canvas
-      camera={{ position: [0, 0, GLOBE_CONFIG.cameraZ], fov: GLOBE_CONFIG.fov }}
-      dpr={[1, 1.75]}
-      gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-      frameloop={animate ? 'always' : 'demand'}
-      onCreated={() => setReady(true)}
-      style={{ opacity: ready ? 1 : 0, transition: 'opacity 900ms ease', pointerEvents: 'none' }}
-    >
-      <Globe animate={animate} />
-    </Canvas>
+    <SceneCanvas active={active} camera={{ position: [0, 0, GLOBE_CONFIG.cameraZ], fov: GLOBE_CONFIG.fov }}>
+      {(animate) => <Globe animate={animate} />}
+    </SceneCanvas>
   );
 }

@@ -4,14 +4,11 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
-import { SceneMount } from '../three/SceneMount';
+import { FloatingIcons } from '../ui/FloatingIcons';
 import projectsData from '../../data/projects.json';
 import experiencesData from '../../data/experiences.json';
 import { useAnimations } from '../../hooks/useAnimations';
 import { useMagnetic } from '../../hooks/useMagnetic';
-
-const MedallionRings = dynamic(() => import('../three/MedallionRings'), { ssr: false });
 
 const allExperiences = [...experiencesData.technical, ...experiencesData.volunteer];
 const countriesCount = new Set(allExperiences.map((exp) => exp.country)).size;
@@ -254,11 +251,6 @@ export default function Hero() {
               variants={imageVariants}
               className="relative"
             >
-              {/* 3D: Bronze → Silver → Gold rings orbiting behind the photo */}
-              <SceneMount className="absolute -inset-[50%] -z-10 pointer-events-none">
-                {(active) => <MedallionRings active={active} />}
-              </SceneMount>
-
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300, damping: 10 }}
@@ -275,6 +267,9 @@ export default function Hero() {
                 {/* Subtle overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900/20 via-transparent to-transparent rounded-2xl" />
               </motion.div>
+
+              {/* Floating chips: data storage, pipelines, Kubernetes */}
+              <FloatingIcons />
 
               {/* Decorative elements */}
               <motion.div
