@@ -157,7 +157,7 @@ export default function JourneyGlobe({ active }: { active: boolean }) {
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       frameloop={animate ? 'always' : 'demand'}
       onCreated={() => setReady(true)}
-      style={{ opacity: ready ? 1 : 0, transition: 'opacity 900ms ease' }}
+      style={{ opacity: ready ? 1 : 0, transition: 'opacity 900ms ease', pointerEvents: 'none' }}
     >
       <Globe animate={animate} />
     </Canvas>

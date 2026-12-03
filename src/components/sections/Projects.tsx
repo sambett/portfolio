@@ -5,6 +5,10 @@ import ProjectFilters from './ProjectFilters';
 import ProjectCard from './ProjectCard';
 import FlagshipProjectCard from './FlagshipProjectCard';
 import ProjectModal from './ProjectModal';
+import dynamic from 'next/dynamic';
+import { SceneMount } from '../three/SceneMount';
+
+const ProjectConstellation = dynamic(() => import('../three/ProjectConstellation'), { ssr: false });
 import { EASE_OUT } from '../../hooks/useAnimations';
 
 export default function Projects() {
@@ -125,8 +129,18 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="relative isolate text-center mb-16"
           >
+            {/* 3D: projects as points in an embedding space; the active filter lights up its cluster */}
+            <SceneMount className="absolute inset-x-0 -top-16 -bottom-4 -z-10 pointer-events-none">
+              {(active) => (
+                <ProjectConstellation
+                  active={active}
+                  projects={projects.map((p) => ({ id: p.id, category: p.category }))}
+                  selectedCategory={technologyFilter ? 'all' : selectedCategory}
+                />
+              )}
+            </SceneMount>
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
               Featured Projects
             </h2>

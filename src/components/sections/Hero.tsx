@@ -255,7 +255,7 @@ export default function Hero() {
               className="relative"
             >
               {/* 3D: Bronze → Silver → Gold rings orbiting behind the photo */}
-              <SceneMount className="absolute -inset-[30%] pointer-events-none">
+              <SceneMount className="absolute -inset-[50%] -z-10 pointer-events-none">
                 {(active) => <MedallionRings active={active} />}
               </SceneMount>
 

@@ -15,12 +15,13 @@ import { usePrefersReducedMotion } from '../../hooks/useAnimations';
  */
 export const RINGS_CONFIG = {
   rings: [
-    // radius in scene units; tilt = [x, y, z] in radians; spin = rad/s (sign = direction)
-    { color: '#b7794a', radius: 1.5, tilt: [1.2, 0.3, 0.1], spin: 0.09, packets: 64, jitter: 0.1, packetSize: 0.075 },
-    { color: '#9aa3b2', radius: 1.82, tilt: [1.35, -0.4, 0.25], spin: -0.06, packets: 34, jitter: 0.035, packetSize: 0.08 },
-    { color: '#d1a03a', radius: 2.1, tilt: [1.05, 0.15, -0.4], spin: 0.045, packets: 14, jitter: 0, packetSize: 0.1 },
+    // radius in scene units (the photo spans about ±1.1); tilt = [x, y, z] in radians; spin = rad/s (sign = direction)
+    { color: '#b7794a', radius: 1.42, tilt: [1.2, 0.45, 0.12], spin: 0.09, packets: 70, jitter: 0.1, packetSize: 0.075 },
+    { color: '#9aa3b2', radius: 1.66, tilt: [1.32, -0.5, 0.28], spin: -0.06, packets: 38, jitter: 0.035, packetSize: 0.08 },
+    { color: '#d1a03a', radius: 1.9, tilt: [1.08, 0.35, -0.38], spin: 0.045, packets: 16, jitter: 0, packetSize: 0.1 },
   ],
-  ringThickness: 0.007, // tube radius of each ring
+  ringThickness: 0.008, // tube radius of each ring
+  offsetX: -0.45, // shifts the rings toward the text so they don't get cut at the screen edge
   ringOpacity: 0.6,
   packetOpacity: 0.95,
   flowSpeed: 0.22, // how fast packets travel along their ring (rad/s)
@@ -121,7 +122,7 @@ function Rings({ animate }: { animate: boolean }) {
   });
 
   return (
-    <group ref={root}>
+    <group ref={root} position={[RINGS_CONFIG.offsetX, 0, 0]}>
       {RINGS_CONFIG.rings.map((spec, i) => (
         <Ring key={i} spec={spec} animate={animate} />
       ))}
@@ -141,7 +142,7 @@ export default function MedallionRings({ active }: { active: boolean }) {
       gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
       frameloop={animate ? 'always' : 'demand'}
       onCreated={() => setReady(true)}
-      style={{ opacity: ready ? 1 : 0, transition: 'opacity 900ms ease' }}
+      style={{ opacity: ready ? 1 : 0, transition: 'opacity 900ms ease', pointerEvents: 'none' }}
     >
       <Rings animate={animate} />
     </Canvas>

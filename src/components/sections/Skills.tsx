@@ -1,10 +1,16 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
+import { SceneMount } from '../three/SceneMount';
+import { MORPH_STAGES } from '../three/stages';
 import { Boxes, Database, Activity, Brain, Code2, Workflow, type LucideIcon } from 'lucide-react';
 import TechBadge from '../ui/TechBadge';
 import { techCategories, type TechCategoryIcon } from '../../data/techCategories';
 import { EASE_OUT } from '../../hooks/useAnimations';
+
+const StackMorph = dynamic(() => import('../three/StackMorph'), { ssr: false });
 
 const ICONS: Record<TechCategoryIcon, LucideIcon> = {
   infra: Boxes,
@@ -16,6 +22,7 @@ const ICONS: Record<TechCategoryIcon, LucideIcon> = {
 };
 
 export default function Skills() {
+  const [stage, setStage] = useState(0);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -52,6 +59,25 @@ export default function Skills() {
             <p className="text-body max-w-2xl mx-auto">
               The tools behind the projects above, grouped by where they sit in the stack.
             </p>
+
+            {/* 3D: one particle cloud morphing database → lakehouse layers → Kubernetes cluster */}
+            <SceneMount className="mx-auto mt-6 h-64 w-full max-w-md">
+              {(active) => <StackMorph active={active} onStage={setStage} />}
+            </SceneMount>
+            <div className="h-6 text-label" aria-live="polite">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={stage}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.25 }}
+                  className="inline-block"
+                >
+                  {MORPH_STAGES[stage]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
