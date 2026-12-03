@@ -4,42 +4,64 @@
       "id": "ai-workbench-as-a-service",
       "title": "AI Workbench as a Service",
       "description": "On-premises, governed Kubernetes platform for self-service GPU research — policy-enforced provisioning, not a shared cluster free-for-all.",
-      "fullDescription": "AI Workbench as a Service is an on-premises Kubernetes platform that turns a shared GPU cluster into a governed, self-service research environment. Researchers get a JupyterHub notebook with the right GPU and environment in one click; admins keep control through Kyverno policies enforced at the Kubernetes admission layer, not by hand-reviewing requests. Storage runs on Longhorn, identity and container images go through GitLab OAuth and its registry, and Prometheus/Grafana with the DCGM exporter give GPU-level observability. Automation is scripted in Ansible; the API and admin dashboard are built on FastAPI and Flask. Built as my thesis project and validated on NVIDIA A2 GPU nodes for labs with data-sovereignty constraints that rule out managed cloud platforms. It does not yet have a highly-available control plane or TLS (HTTP only via NodePort) — both documented as open work.",
+      "fullDescription": "AI Workbench as a Service is an on-premises Kubernetes platform that turns a shared GPU cluster into a governed, self-service research environment. Researchers get a JupyterHub notebook with the right GPU and environment in one click; admins keep control through Kyverno policies enforced at the Kubernetes admission layer, not by hand-reviewing requests. Storage runs on Longhorn, identity and container images go through GitLab OAuth and its registry, and Prometheus/Grafana with the DCGM exporter give GPU-level observability. A FastAPI + Ansible launcher provisions the whole cluster from bare servers (Calico networking, Longhorn storage, NVIDIA GPU stack) with live-streamed deployment logs, and a Flask admin dashboard manages users, research groups, notebook images and GPU compute profiles. Static GPU assignment is replaced by dynamic allocation, so idle GPUs return to the shared pool automatically. Built as my thesis project and validated on NVIDIA A2 GPU nodes for labs with data-sovereignty constraints that rule out managed cloud platforms. It does not yet have a highly-available control plane or TLS (HTTP only via NodePort) — both documented as open work.",
       "category": "MLOps Engineer",
-      "techStack": ["Kubernetes", "Kyverno", "JupyterHub", "KubeSpawner", "Longhorn", "GitLab OAuth", "FastAPI", "Flask", "Ansible", "Prometheus", "Grafana", "NVIDIA GPU"],
+      "techStack": ["Kubernetes", "Kyverno", "JupyterHub", "KubeSpawner", "Longhorn", "GitLab OAuth", "GitLab CE", "FastAPI", "Flask", "Ansible", "Prometheus", "Grafana", "NVIDIA GPU", "Calico"],
       "githubUrl": "https://github.com/sambett/AI-Workbench-as-a-Service",
       "demoUrl": "",
       "videoUrl": "https://www.youtube.com/embed/sJ3FgZT5wu0",
       "impact": [
         "🎓 Thesis project — on-premises Kubernetes platform turning a shared GPU cluster into a governed, self-service research environment",
+        "🚀 Full cluster provisioned from bare servers by a FastAPI + Ansible launcher, with live-streamed deployment logs",
         "🔐 GPU access capped and policy-enforced per pod via Kyverno at the admission layer, with a 40-minute idle-session timeout to reclaim idle GPUs",
         "📊 GPU-level observability via Prometheus, Grafana, and the DCGM exporter, validated on NVIDIA A2 nodes",
         "⚠️ Open work, disclosed not hidden: no HA control plane yet, no TLS (HTTP only via NodePort)"
       ],
       "featured": true,
       "createdAt": "2026-03-21",
-      "updatedAt": "2026-08-06",
+      "updatedAt": "2026-12-03",
       "published": true
     },
     {
       "id": "spotify-data-lake",
       "title": "Spotify Listening Analytics — Data Lake",
-      "description": "Batch data lake for Spotify listening data — Bronze/Silver/Gold pipeline on Spark and Delta Lake, queried in Trino, visualized in Superset.",
-      "fullDescription": "A batch data lake and pipeline for Spotify listening data, built on a Bronze/Silver/Gold medallion architecture: Apache Spark processes and cleans raw data, Delta Lake stores it on MinIO (S3-compatible object storage), and the Gold layer is queried through Trino and visualized in Superset. The Gold layer also trains and compares three models (Random Forest, Gradient Boosting, Linear Regression) to predict track mood (valence) and energy — R² lands at 0.18–0.21, which is modest. That's expected: the point of this project is demonstrating a working medallion pipeline end to end, not shipping a high-accuracy predictive product. This is a data pipeline that feeds ML workloads, not a model-serving or MLOps system.",
+      "description": "Medallion data lake over 114K+ public tracks and personal listening history — Spark and Delta Lake on MinIO, automated data-quality checks, SQL in Trino, dashboards in Superset.",
+      "fullDescription": "A batch data lake and pipeline over 114K+ public Spotify tracks plus my own listening history, built on a Bronze/Silver/Gold medallion architecture. Apache Spark ingests and transforms the data, Delta Lake stores it on MinIO (S3-compatible object storage), and every table is registered in Trino for SQL access and visualized in Superset. The Silver layer runs automated validation before anything reaches analytics tables: deduplication, null handling, value-range constraints and outlier detection. The full pipeline runs on a 6-hour schedule inside Docker Compose. The Gold layer also trains and compares three models (Random Forest, Gradient Boosting, Linear Regression) to predict track mood (valence) and energy — R² lands at 0.18–0.21, which is modest. That's expected: the point of this project is demonstrating a working medallion pipeline end to end, not shipping a high-accuracy predictive product.",
       "category": "Data Engineering",
       "techStack": ["Apache Spark", "Delta Lake", "MinIO", "Trino", "Apache Superset", "Docker Compose", "scikit-learn", "Spark MLlib"],
       "githubUrl": "https://github.com/sambett/spotify",
       "demoUrl": "",
       "videoUrl": "https://www.youtube.com/embed/O-z5IsLtaSk",
       "impact": [
-        "🏗️ Bronze/Silver/Gold medallion pipeline: 4 raw tables (343MB) → 1 cleaned table → 23 analytics-ready Gold tables",
-        "📊 5 analytics types built on the Gold layer (descriptive, diagnostic, predictive, prescriptive, cognitive)",
-        "🎯 Mood/energy prediction R² of 0.18–0.21 (Gradient Boosting) — framed as pipeline validation, not a high-accuracy product",
-        "🔄 Automated 6-hour pipeline scheduling across Spark, Delta Lake, and Superset"
+        "🏗️ Bronze/Silver/Gold medallion pipeline over 114K+ tracks: 4 raw tables (343MB) → 1 cleaned table → 23 analytics-ready Gold tables",
+        "✅ Automated data-quality checks in the Silver layer: deduplication, null handling, value-range constraints, outlier detection",
+        "🔄 Full pipeline runs on a 6-hour schedule inside Docker Compose, with Delta tables queryable in Trino",
+        "🎯 Mood/energy prediction R² of 0.18–0.21 (Gradient Boosting) — framed as pipeline validation, not a high-accuracy product"
       ],
       "featured": false,
       "createdAt": "2025-10-22",
-      "updatedAt": "2026-08-07",
+      "updatedAt": "2026-12-03",
+      "published": true
+    },
+    {
+      "id": "mlops-burnout",
+      "title": "MLOps Burnout — Turnover Prediction Pipeline",
+      "description": "Team project: an end-to-end MLOps pipeline for an employee-turnover model — DVC versioning, MLflow tracking, Deepchecks validation gates and Evidently drift monitoring.",
+      "fullDescription": "A team project building an end-to-end MLOps pipeline around a model that predicts healthcare employees' turnover intention from mental-health and workplace factors. Code and data are versioned with Git and DVC, experiments are tracked and models registered in MLflow, and Deepchecks validation runs before and after preprocessing and training, with performance gates the model must pass. I designed the monitoring side: a model API exposing request, error and latency metrics to Prometheus and Grafana, and a scheduled Evidently job that compares new data against reference data and reports drift. The tuned LightGBM model reaches ROC-AUC 0.75 and F1 0.83 — the focus of the project is the pipeline around the model rather than the model itself.",
+      "category": "MLOps Engineer",
+      "techStack": ["Python", "DVC", "MLflow", "Deepchecks", "Evidently", "Jenkins", "LightGBM", "Prometheus", "Grafana"],
+      "githubUrl": "https://github.com/sambett/MLOPS-burnout",
+      "demoUrl": "",
+      "videoUrl": "",
+      "impact": [
+        "🔁 Git + DVC versioning for code, data and models; MLflow for experiment tracking and model registration",
+        "✅ Deepchecks data and model validation before and after preprocessing and training, with performance gates",
+        "📈 Designed the monitoring: request, error and latency metrics to Prometheus/Grafana, plus a scheduled Evidently drift report",
+        "🎯 Tuned LightGBM at ROC-AUC 0.75 / F1 0.83 — the pipeline, not the model, is the point"
+      ],
+      "featured": false,
+      "createdAt": "2025-11-15",
+      "updatedAt": "2026-12-03",
       "published": true
     },
     {
@@ -128,23 +150,23 @@
     },
     {
       "id": "female-farmers-health",
-      "title": "Female Farmers Occupational Health Dashboard",
-      "description": "Occupational health risk analysis for female farmers — PCA/MCA/ANOVA and a Random Forest risk model, served through a FastAPI + React/TypeScript dashboard.",
-      "fullDescription": "An occupational health risk analysis for female agricultural workers, combining statistical modeling (PCA, MCA, ANOVA) with a Random Forest risk-prediction model and NLP-based text analysis of interview data, served through a FastAPI backend and a React/TypeScript dashboard. The dataset is small — 81 farmers across 61 variables — which limits how far the risk model's predictions can be expected to generalize; that sample size is a real constraint on this project's conclusions, not just fine print.",
-      "category": "Software Engineer",
+      "title": "Health Risk Analysis for Female Farmers",
+      "description": "Raw field-survey data turned into a clean analytical dataset, a Random Forest risk model and an NLP step — served through FastAPI to a deployed React dashboard.",
+      "fullDescription": "An occupational health risk analysis for female agricultural workers. I turned raw field-survey data (81 respondents, 61 mixed numeric and categorical variables) into a cleaned analytical dataset, used PCA/MCA to keep 95%+ of the variance and ANOVA to test risk factors, then built a Random Forest risk model and an NLP step that extracts chemical-exposure keywords from free-text answers. Everything is served through a FastAPI backend to a deployed React/TypeScript dashboard that presents the findings to non-technical readers. The dataset is small, which limits how far the risk model's predictions can be expected to generalize; that sample size is a real constraint on this project's conclusions, not just fine print.",
+      "category": "Data Engineering",
       "techStack": ["FastAPI", "React", "TypeScript", "scikit-learn", "Pandas", "NLTK", "SciPy"],
       "githubUrl": "https://github.com/sambett/female-farmers-health-analysis",
       "demoUrl": "https://female-farmers-health-analysis.vercel.app/",
       "videoUrl": "https://www.youtube.com/embed/Uk1ug97ZKUE",
       "impact": [
-        "⚕️ Statistical risk modeling (PCA, MCA, ANOVA) plus a Random Forest predictor, delivered through a full-stack FastAPI + React/TypeScript dashboard",
-        "📝 NLP text analysis of French-language agricultural interviews to extract structured risk factors",
-        "📏 Sample size disclosed as a limitation: 81 farmers, 61 variables — too small to claim strong generalizability",
-        "🌍 Addresses an under-studied occupational health gap for women in agriculture"
+        "🧹 Raw survey data (81 respondents, 61 mixed variables) cleaned into an analytical dataset; PCA/MCA keep 95%+ of the variance",
+        "📝 NLP step extracts chemical-exposure keywords from free-text answers",
+        "⚕️ Random Forest risk model served through FastAPI to a deployed React dashboard built for non-technical readers",
+        "📏 Sample size disclosed as a limitation — too small to claim strong generalizability"
       ],
       "featured": false,
       "createdAt": "2025-03-06",
-      "updatedAt": "2025-04-24",
+      "updatedAt": "2026-12-03",
       "published": true
     },
     {

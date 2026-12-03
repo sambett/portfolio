@@ -1,16 +1,26 @@
 {
   "about": {
-    "bio": "I'm an MLOps engineer who builds, deploys, and operates the infrastructure AI systems run on — not just someone who plugs into AI/ML tools. I graduated from the University of Sfax with a degree in Data Engineering.",
+    "bio": "I'm a data engineer who likes building things that reach real people. My degree is in Data Engineering, so I work across the whole path data takes: I build pipelines on Spark, Delta Lake, Hadoop and Kafka, train machine learning and deep learning models on that data, and run them on infrastructure I set up myself — most recently a Kubernetes GPU platform that researchers now use every day.",
     "background": " Through international volunteering and technical work across Turkey, Morocco, Tunisia, and India, I’ve gained a deep appreciation for global challenges and the role technology can play in solving them. While I don’t have all the answers about climate or conservation, I know the environment makes me feel more alive. I’m still discovering how I can help protect it — even in small ways — because a healthier planet means healthier people, and I care deeply about both",
-    "education": "Data Engineering, University of Sfax",
+    "education": "Computer Engineering — Data Engineering track, Faculty of Sciences of Sfax, University of Sfax (2021 – 2026)",
     "location": "Monastir, Tunisia",
     "interests": [
-      "MLOps & Cloud Infrastructure",
-      "Applied AI & Machine Learning",
-      "Global Health Technology",
+      "Data Pipelines & Lakehouse",
+      "Kubernetes & MLOps",
+      "Machine Learning & Deep Learning",
       "Cross-Cultural Collaboration"
     ],
     "personalNote": "When I'm not building, you'll find me exploring new cultures through AIESEC volunteering, learning new languages, or planning my next international adventure. I'm driven by the belief that technology should serve humanity, not the other way around.",
-    "updatedAt": "2024-08-05"
+    "updatedAt": "2026-12-03",
+    "languages": [
+      "Arabic — Native",
+      "English — Fluent",
+      "French — Conversational"
+    ],
+    "certifications": [
+      "AWS Cloud Quest: Cloud Practitioner",
+      "Microsoft Office Specialist: Excel Associate (Office 2019)",
+      "Microsoft Office Specialist: Word Associate (Office 2019)"
+    ]
   }
 }

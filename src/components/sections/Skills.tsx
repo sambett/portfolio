@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Boxes, Database, Activity, Brain, Code2, type LucideIcon } from 'lucide-react';
+import { Boxes, Database, Activity, Brain, Code2, Workflow, type LucideIcon } from 'lucide-react';
 import TechBadge from '../ui/TechBadge';
 import { techCategories, type TechCategoryIcon } from '../../data/techCategories';
 import { EASE_OUT } from '../../hooks/useAnimations';
@@ -9,6 +9,7 @@ import { EASE_OUT } from '../../hooks/useAnimations';
 const ICONS: Record<TechCategoryIcon, LucideIcon> = {
   infra: Boxes,
   mlops: Database,
+  quality: Workflow,
   observability: Activity,
   ai: Brain,
   languages: Code2,

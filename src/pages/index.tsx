@@ -7,6 +7,7 @@ import { CustomCursor } from '../components/ui/CustomCursor';
 import Hero from '../components/sections/Hero';
 import { About } from '../components/sections/About';
 import { Experience } from '../components/sections/Experience';
+import { Volunteering } from '../components/sections/Volunteering';
 import Skills from '../components/sections/Skills';
 import Projects from '../components/sections/Projects';
 import Contact from '../components/sections/Contact';
@@ -27,7 +28,8 @@ export default function Home({ projects: _projects, technicalExperiences, volunt
       <ThemeToggle />
       <Hero />
       <About />
-      <Experience technicalExperiences={technicalExperiences} volunteerExperiences={volunteerExperiences} />
+      <Experience technicalExperiences={technicalExperiences} />
+      <Volunteering volunteerExperiences={volunteerExperiences} />
       <Skills />
       <Projects />
       <Contact />

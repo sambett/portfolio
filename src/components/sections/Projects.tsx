@@ -131,8 +131,8 @@ export default function Projects() {
               Featured Projects
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              From a governed Kubernetes platform for GPU research to applied AI and
-              full-stack systems — projects that emphasize how something is built,
+              From medallion data lakes and MLOps pipelines to a governed Kubernetes
+              platform for GPU research — projects that emphasize how something is built,
               deployed, and operated, not just which tools it name-drops.
             </p>
           </motion.div>

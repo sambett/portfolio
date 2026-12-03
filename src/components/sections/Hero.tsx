@@ -149,13 +149,13 @@ export default function Hero() {
                 className="text-xl sm:text-2xl text-gray-600 dark:text-neutral-300 max-w-prose leading-relaxed"
                 variants={itemVariants}
               >
-                MLOps Engineer who builds, deploys, and operates the
-                infrastructure AI systems actually run on.
+                Data Engineer who builds pipelines end to end — from Spark and
+                Delta Lake to the models and Kubernetes platforms that use the data.
               </motion.p>
             </motion.div>
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-3">
-              {['MLOps & Infrastructure', 'Kubernetes & Cloud', 'Applied AI'].map((skill, index) => (
+              {['Data Pipelines', 'Spark & Delta Lake', 'ML & Deep Learning', 'Kubernetes & MLOps'].map((skill, index) => (
                 <motion.span
                   key={skill}
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -190,7 +190,7 @@ export default function Hero() {
                 onMouseLeave={magneticSecondary.onMouseLeave}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                href="mailto:sbettaie56@gmail.com"
+                href="mailto:selmabettaieb9@gmail.com"
                 className="border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-4 rounded-lg font-medium hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <span style={magneticSecondary.style} className="inline-flex items-center gap-2">
@@ -224,7 +224,7 @@ export default function Hero() {
                 <Linkedin className="w-6 h-6" />
               </motion.a>
               <motion.a
-                href="mailto:sbettaie56@gmail.com"
+                href="mailto:selmabettaieb9@gmail.com"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
                 className="text-gray-600 dark:text-neutral-400 hover:text-gray-900 dark:hover:text-white transition-colors"
@@ -257,7 +257,7 @@ export default function Hero() {
               >
                 <Image
                   src="/profile.jpg"
-                  alt="Selma Bettaieb - MLOps Engineer"
+                  alt="Selma Bettaieb - Data Engineer"
                   fill
                   className="object-cover rounded-2xl shadow-2xl"
                   priority
