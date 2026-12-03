@@ -9,6 +9,12 @@ interface VideoEmbedProps {
   className?: string;
 }
 
+/** Public watch link (youtu.be) for a YouTube embed URL, or null if it isn't one. */
+export function getYouTubeWatchUrl(embedUrl: string): string | null {
+  const id = getYouTubeId(embedUrl);
+  return id ? `https://youtu.be/${id}` : null;
+}
+
 function getYouTubeId(embedUrl: string): string | null {
   const match = embedUrl.match(/\/embed\/([^/?]+)/);
   return match ? match[1] : null;

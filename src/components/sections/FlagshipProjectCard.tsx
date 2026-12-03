@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, PlayCircle } from 'lucide-react';
 import { Project } from '../../types';
 import TechBadge from '../ui/TechBadge';
-import VideoEmbed from '../ui/VideoEmbed';
+import VideoEmbed, { getYouTubeWatchUrl } from '../ui/VideoEmbed';
 import { EASE_OUT } from '../../hooks/useAnimations';
 
 interface FlagshipProjectCardProps {
@@ -16,6 +16,8 @@ export default function FlagshipProjectCard({ project, onClick }: FlagshipProjec
     e.stopPropagation();
     window.open(url, '_blank', 'noopener,noreferrer');
   };
+
+  const watchUrl = project.videoUrl ? getYouTubeWatchUrl(project.videoUrl) : null;
 
   return (
     <motion.div
@@ -53,6 +55,15 @@ export default function FlagshipProjectCard({ project, onClick }: FlagshipProjec
         </div>
 
         <div className="flex flex-wrap gap-3 pt-2">
+          {watchUrl && (
+            <button
+              onClick={(e) => handleLinkClick(e, watchUrl)}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition-colors text-sm font-medium focus-ring"
+            >
+              <PlayCircle className="w-4 h-4" />
+              Watch demo
+            </button>
+          )}
           {project.githubUrl && (
             <button
               onClick={(e) => handleLinkClick(e, project.githubUrl!)}

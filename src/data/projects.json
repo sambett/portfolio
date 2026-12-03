@@ -7,7 +7,7 @@
       "fullDescription": "AI Workbench as a Service is an on-premises Kubernetes platform that turns a shared GPU cluster into a governed, self-service research environment. Researchers get a JupyterHub notebook with the right GPU and environment in one click; admins keep control through Kyverno policies enforced at the Kubernetes admission layer, not by hand-reviewing requests. Storage runs on Longhorn, identity and container images go through GitLab OAuth and its registry, and Prometheus/Grafana with the DCGM exporter give GPU-level observability. A FastAPI + Ansible launcher provisions the whole cluster from bare servers (Calico networking, Longhorn storage, NVIDIA GPU stack) with live-streamed deployment logs, and a Flask admin dashboard manages users, research groups, notebook images and GPU compute profiles. Static GPU assignment is replaced by dynamic allocation, so idle GPUs return to the shared pool automatically. Built as my thesis project and validated on NVIDIA A2 GPU nodes for labs with data-sovereignty constraints that rule out managed cloud platforms. It does not yet have a highly-available control plane or TLS (HTTP only via NodePort) — both documented as open work.",
       "category": "MLOps Engineer",
       "techStack": ["Kubernetes", "Kyverno", "JupyterHub", "KubeSpawner", "Longhorn", "GitLab OAuth", "GitLab CE", "FastAPI", "Flask", "Ansible", "Prometheus", "Grafana", "NVIDIA GPU", "Calico"],
-      "githubUrl": "https://github.com/sambett/AI-Workbench-as-a-Service",
+      "githubUrl": "",
       "demoUrl": "",
       "videoUrl": "https://www.youtube.com/embed/sJ3FgZT5wu0",
       "impact": [
