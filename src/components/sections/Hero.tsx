@@ -14,8 +14,8 @@ const allExperiences = [...experiencesData.technical, ...experiencesData.volunte
 const countriesCount = new Set(allExperiences.map((exp) => exp.country)).size;
 
 const heroStats: { numeric?: number; suffix?: string; display?: string; label: string }[] = [
-  { numeric: projectsData.projects.length, label: 'Shipped Projects' },
-  { display: 'K8s', label: 'Governed GPU Platform (Thesis)' },
+  { numeric: projectsData.projects.length, label: 'Projects' },
+  { numeric: experiencesData.technical.length, label: 'Internships' },
   { numeric: 2, suffix: '+', label: 'Years Building' },
   { numeric: countriesCount, label: 'Countries Worked In' },
 ];
@@ -58,11 +58,8 @@ export default function Hero() {
   const magneticPrimary = useMagnetic<HTMLButtonElement>();
   const magneticSecondary = useMagnetic<HTMLAnchorElement>();
 
-  const scrollToAbout = () => {
-    const element = document.getElementById('about');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const containerVariants = {
@@ -176,7 +173,7 @@ export default function Hero() {
                 onMouseLeave={magneticPrimary.onMouseLeave}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={scrollToAbout}
+                onClick={() => scrollToSection('projects')}
                 className="group bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-4 rounded-lg font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:shadow-primary-500/20"
               >
                 <span style={magneticPrimary.style} className="inline-flex items-center gap-2">
@@ -294,7 +291,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5, duration: 0.8 }}
-        onClick={scrollToAbout}
+        onClick={() => scrollToSection('about')}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-gray-400 dark:text-neutral-500 hover:text-gray-600 dark:hover:text-neutral-300 transition-colors focus-ring"
         aria-label="Scroll to about section"
       >

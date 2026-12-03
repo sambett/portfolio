@@ -1,8 +1,8 @@
 {
   "about": {
-    "bio": "I'm a data engineer who likes building things that reach real people. My degree is in Data Engineering, so I work across the whole path data takes: I build pipelines on Spark, Delta Lake, Hadoop and Kafka, train machine learning and deep learning models on that data, and run them on infrastructure I set up myself — most recently a Kubernetes GPU platform that researchers now use every day.",
-    "background": " Through international volunteering and technical work across Turkey, Morocco, Tunisia, and India, I’ve gained a deep appreciation for global challenges and the role technology can play in solving them. While I don’t have all the answers about climate or conservation, I know the environment makes me feel more alive. I’m still discovering how I can help protect it — even in small ways — because a healthier planet means healthier people, and I care deeply about both",
-    "education": "Computer Engineering — Data Engineering track, Faculty of Sciences of Sfax, University of Sfax (2021 – 2026)",
+    "bio": "I'm a data engineer who likes building things that reach real people. My degree is in Data Engineering, so I work across the whole path data takes: I build pipelines with Spark and Delta Lake (and set up Hadoop and Kafka clusters during my studies), train machine learning and deep learning models on that data, and run them on infrastructure I set up myself. For my thesis, that was a Kubernetes platform that gives the researchers at my lab self-service GPU notebooks.",
+    "background": "Some of what I've built along the way: license-plate recognition that reads Arabic script at 89% character accuracy, an allergy-safe recipe search over 3,500+ dishes during my internship in India, and a RAG medical assistant that won a hackathon with my team.",
+    "education": "Computer Engineering, Data Engineering track. Faculty of Sciences of Sfax, University of Sfax (2021–2026)",
     "location": "Monastir, Tunisia",
     "interests": [
       "Data Pipelines & Lakehouse",
@@ -10,12 +10,12 @@
       "Machine Learning & Deep Learning",
       "Cross-Cultural Collaboration"
     ],
-    "personalNote": "When I'm not building, you'll find me exploring new cultures through AIESEC volunteering, learning new languages, or planning my next international adventure. I'm driven by the belief that technology should serve humanity, not the other way around.",
+    "personalNote": "Outside work I'm usually learning a language or planning the next trip. AIESEC took me to Turkey, Morocco and India, and teaching adults and caring for children there taught me to explain technical things simply. I also care about the environment, and I'm still working out how my skills can help protect it.",
     "updatedAt": "2026-12-03",
     "languages": [
-      "Arabic — Native",
-      "English — Fluent",
-      "French — Conversational"
+      "Arabic (native)",
+      "English (fluent)",
+      "French (conversational)"
     ],
     "certifications": [
       "AWS Cloud Quest: Cloud Practitioner",

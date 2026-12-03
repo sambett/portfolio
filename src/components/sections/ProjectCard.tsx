@@ -5,6 +5,10 @@ import TechBadge from '../ui/TechBadge';
 import VideoEmbed from '../ui/VideoEmbed';
 import { EASE_OUT } from '../../hooks/useAnimations';
 
+// One leading emoji (plus optional variation selector) and the space after it.
+// The 'u' flag keeps multi-byte emoji whole, so no half-character "�" is left behind.
+const LEADING_EMOJI = new RegExp('^\\p{Extended_Pictographic}\\uFE0F?\\s*', 'u');
+
 interface ProjectCardProps {
   project: Project;
   onClick: () => void;
@@ -116,7 +120,7 @@ export default function ProjectCard({ project, onClick, index }: ProjectCardProp
       {project.impact.length > 0 && (
         <div className="border-t border-gray-800 pt-4">
           <p className="text-sm text-gray-400 line-clamp-2">
-            {project.impact[0].replace(/^[🔥📊⚡🎯🏆🌍🔬🇫🇷⚕️🏠🔍🏗️📱🧮📚🧬🤖🎭🔄🌱📈🌏🦺]/g, '').trim()}
+            {project.impact[0].replace(LEADING_EMOJI, '')}
           </p>
           {project.impact.length > 1 && (
             <p className="text-xs text-gray-500 mt-1">

@@ -193,17 +193,17 @@
     {
       "id": "neurorag",
       "title": "NeuroChatRAG - Medical AI System",
-      "description": "Award-winning RAG system for neurological disease information with dual-complexity responses",
-      "fullDescription": "NeuroChatRAG is an award-winning Retrieval-Augmented Generation system that provides accurate, context-aware responses about neurological conditions including Multiple Sclerosis, Parkinson's, Alzheimer's, and Stroke. Winner of TWISE Night Challenge by ARSII, this system democratizes access to reliable medical information through an intelligent conversational interface that adapts to user expertise levels.",
+      "description": "Team hackathon winner: a RAG assistant that answers questions about neurological diseases from 9,000+ PubMed articles, in simple or technical mode.",
+      "fullDescription": "NeuroChatRAG answers questions about neurological conditions such as multiple sclerosis, Parkinson's, Alzheimer's and stroke. Our team built it for the TWISE Night Challenge organised by ARSII and won. A Biopython pipeline collects and cleans 9,000+ PubMed articles, PubMedBERT embeddings index them in FAISS, and a LangChain pipeline retrieves the relevant passages before GPT-3.5-turbo writes the answer. Users switch between simple answers for patients and families and technical answers for health professionals, and every answer is shown next to the passages it came from.",
       "category": "AI Engineer",
       "techStack": ["Python", "LangChain", "FAISS", "PubMedBERT", "OpenAI GPT-3.5", "Streamlit", "Biopython"],
       "githubUrl": "https://github.com/sambett/NeuroChatRAG",
       "demoUrl": "https://twise-feedback.vercel.app/",
       "impact": [
-        "🏆 Won TWISE Night Challenge - 'Implementation of RAG-based conversational agent for neurological diseases medical information site'",
-        "🔬 Processed 9,000+ PubMed articles for comprehensive neurological disease coverage",
-        "🎯 Dual-complexity interface serving both healthcare professionals and general public",
-        "⚡ Real-time assessment with transparent information showing both AI-generated answers and retrieved medical context"
+        "🏆 Won the TWISE Night Challenge (ARSII) as a team: RAG-based conversational agent for neurological diseases",
+        "🔬 Pipeline collecting and cleaning 9,000+ PubMed articles, indexed with PubMedBERT embeddings in FAISS",
+        "🎯 Simple and technical answer modes for patients and health professionals",
+        "📄 Each answer shown with the retrieved passages so users can check the source"
       ],
       "featured": true,
       "createdAt": "2024-03-15",
@@ -213,18 +213,18 @@
     {
       "id": "student-housing",
       "title": "Student Housing Management System",
-      "description": "Full-stack Java/React platform for property management with advanced search and responsive design",
-      "fullDescription": "A comprehensive property management system using Java 21, Jersey (JAX-RS), and MySQL. Built RESTful API with advanced search capabilities, implementing proper layered architecture and CORS configuration. Integrated React TypeScript frontend with responsive design using Tailwind CSS.",
+      "description": "Full-stack Java/React platform where students search housing by budget, room count and neighbourhood, and property managers list their properties.",
+      "fullDescription": "A full-stack web application for student housing. Students search listings by budget, room count and neighbourhood; property managers create and manage their listings. The backend is a Jersey (JAX-RS) REST API on Java 21 with MySQL, organised in layers with CORS configured for the frontend. The frontend is React with TypeScript and Tailwind CSS, with form validation and a responsive layout.",
       "category": "Software Engineer",
       "techStack": ["Java 21", "Jersey", "MySQL", "React 18", "TypeScript", "Tailwind CSS", "Maven", "Vite"],
       "githubUrl": "https://github.com/sambett",
       "demoUrl": "",
       "videoUrl": "https://www.youtube.com/embed/DDn99701Zek",
       "impact": [
-        "🏠 Addresses $15+ billion student housing market challenge in the US",
-        "🔍 Advanced search & filtering capabilities with real-time form validation",
-        "🏗️ Clean MVC architecture with proper separation of concerns",
-        "📱 Responsive design optimized for mobile and desktop with modern UI styling"
+        "🏠 Students filter listings by budget, room count and neighbourhood; managers handle listings through full CRUD",
+        "🔍 Search and filtering with form validation on the client",
+        "🏗️ Layered Jersey (JAX-RS) REST API on Java 21 and MySQL",
+        "📱 Responsive React + TypeScript frontend styled with Tailwind CSS"
       ],
       "featured": false,
       "createdAt": "2024-01-05",
@@ -234,18 +234,17 @@
     {
       "id": "linear-algebra-calculator",
       "title": "Linear Algebra Calculator",
-      "description": "Comprehensive Java-based mathematical computation system with multiple algorithms and educational video",
-      "fullDescription": "A comprehensive Java-based linear algebra calculator designed for advanced mathematical computations. The system implements multiple matrix operations and system resolution algorithms, supporting various specialized matrix types for optimized performance including LU decomposition, Gaussian elimination, Cholesky decomposition, and Jacobi iteration.",
+      "description": "Java linear algebra calculator with direct and iterative solvers, built by a team of three, with a video walkthrough.",
+      "fullDescription": "A Java linear algebra calculator built by a team of three. It implements matrix operations and system solvers, both direct (Gaussian elimination, LU and Cholesky decomposition) and iterative (Jacobi), with dedicated handling for sparse, banded and triangular matrices. We also recorded a video walkthrough of the tool.",
       "category": "Computer Science Engineer",
       "techStack": ["Java", "Maven", "JUnit", "Mathematical Algorithms"],
       "githubUrl": "https://github.com/sambett",
       "demoUrl": "",
       "videoUrl": "https://www.youtube.com/embed/Q1RbJFvSERo",
       "impact": [
-        "🧮 Multiple system resolution methods (direct & iterative) with performance optimization",
-        "📚 Educational video tutorial creation for academic use",
-        "⚡ Performance-optimized algorithms for specialized matrix types (sparse, banded, triangular)",
-        "🎓 Collaborative 3-person team delivery of educational software"
+        "🧮 Direct (Gaussian elimination, LU, Cholesky) and iterative (Jacobi) solvers",
+        "⚡ Dedicated handling for sparse, banded and triangular matrices",
+        "🎓 Built by a team of three, with a video walkthrough"
       ],
       "featured": false,
       "createdAt": "2023-12-15",
@@ -256,16 +255,16 @@
       "id": "mkp-metaheuristics",
       "title": "MKP Metaheuristics Optimization Platform",
       "description": "Interactive visualization platform comparing multiple metaheuristic algorithms for Multiple Knapsack Problem",
-      "fullDescription": "A comprehensive implementation and comparison of metaheuristic optimization algorithms specifically designed for solving the Multiple Knapsack Problem (MKP) - a classic NP-complete combinatorial optimization problem. Includes an interactive web-based visualization dashboard for algorithm performance analysis with React.js deployment.",
+      "fullDescription": "An academic project comparing metaheuristic algorithms on the Multiple Knapsack Problem (MKP), an NP-hard combinatorial optimisation problem. Four algorithms are implemented and benchmarked against each other, and a React dashboard deployed on GitHub Pages shows their results and convergence side by side.",
       "category": "Computer Science Engineer",
       "techStack": ["JavaScript", "React.js", "Python", "Metaheuristic Algorithms", "Data Visualization", "GitHub Pages"],
       "githubUrl": "https://github.com/sambett",
       "demoUrl": "https://sambett.github.io/mkp-metaheuristics/",
       "impact": [
-        "🧬 Implemented 4 state-of-the-art metaheuristic algorithms (Binary PSO, BGSA, Hybrid PSO-GSA, BWOA)",
-        "📊 Interactive web-based visualization dashboard with real-time algorithm performance analysis",
-        "🔬 Comprehensive benchmarking framework for optimization algorithm comparison with convergence analysis",
-        "🎯 Academic research contribution with live demonstration platform showcasing algorithm effectiveness"
+        "🧬 Implemented 4 metaheuristics: Binary PSO, BGSA, hybrid PSO-GSA and BWOA",
+        "📊 React dashboard comparing results and convergence across algorithms",
+        "🔬 Benchmarking setup to compare the algorithms on the same problem instances",
+        "🌐 Live demo on GitHub Pages"
       ],
       "featured": false,
       "createdAt": "2024-12-01",
@@ -275,17 +274,17 @@
     {
       "id": "kubernetes-nfs-storage",
       "title": "Kubernetes NFS Storage Platform",
-      "description": "Automated 3-node Kubernetes cluster with NFSv4 persistent storage using Infrastructure as Code",
-      "fullDescription": "A sophisticated implementation of Network File System (NFS) services within a Kubernetes cluster environment, featuring advanced automation, performance optimization, and hybrid storage capabilities. The project demonstrates the evolution from traditional storage protocols to modern cloud-native infrastructure through strategic enhancements and comprehensive automation.",
+      "description": "Academic project: Kubernetes with NFSv4 persistent storage and MinIO object storage on three CloudStack VMs, provisioned with Ansible.",
+      "fullDescription": "An academic project at the Faculty of Sciences of Sfax, supervised by Dr. Zied Ouarda. Three Ubuntu 22.04 VMs on CloudStack each have one role: NFS server, Kubernetes control plane and worker node, networked with Flannel. Modular Ansible playbooks provision the whole setup, so it can be rebuilt from scratch. The NFS server was moved from NFSv3 to NFSv4 and serves persistent volumes to the cluster, MinIO adds S3-compatible object storage next to it, and automated snapshots allow point-in-time restore. Access to the storage network is limited with firewall rules and subnet-based access control.",
       "category": "DevOps Engineer",
       "techStack": ["Kubernetes", "Ansible", "NFSv4", "MinIO", "Docker", "Ubuntu", "CloudStack", "Flannel CNI"],
       "githubUrl": "https://github.com/sambett",
       "demoUrl": "",
       "impact": [
-        "🔧 Comprehensive automation framework reducing manual configuration by 90%",
-        "🏗️ Hybrid storage solution integrating traditional NFS with MinIO object storage",
-        "📈 Performance optimization strategies achieving measurable improvements in throughput",
-        "🔄 Automated snapshot and recovery system for data protection with point-in-time restore capabilities"
+        "🔧 Whole setup provisioned with modular Ansible playbooks, reproducible from bare VMs",
+        "🗄️ NFSv4 persistent volumes for Kubernetes, with MinIO for S3-compatible object storage",
+        "🔄 Automated snapshots with point-in-time restore",
+        "🔐 Firewall rules and subnet-based access control on the storage network"
       ],
       "featured": false,
       "createdAt": "2025-1-15",
