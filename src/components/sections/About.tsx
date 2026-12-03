@@ -11,6 +11,8 @@ interface AboutData {
   location: string;
   interests: string[];
   personalNote: string;
+  languages?: string[];
+  certifications?: string[];
 }
 
 export function About() {
@@ -114,6 +116,22 @@ export function About() {
                       <span>🇹🇳</span> {aboutData.location}
                     </div>
                   </div>
+                  {aboutData.languages && aboutData.languages.length > 0 && (
+                    <div>
+                      <div className="text-label mb-1">Languages</div>
+                      <div className="text-body-sm">{aboutData.languages.join(' · ')}</div>
+                    </div>
+                  )}
+                  {aboutData.certifications && aboutData.certifications.length > 0 && (
+                    <div>
+                      <div className="text-label mb-1">Certifications</div>
+                      <ul className="text-body-sm space-y-1">
+                        {aboutData.certifications.map((cert) => (
+                          <li key={cert}>{cert}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
 

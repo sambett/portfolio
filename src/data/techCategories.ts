@@ -1,4 +1,4 @@
-export type TechCategoryIcon = 'infra' | 'mlops' | 'observability' | 'ai' | 'languages';
+export type TechCategoryIcon = 'infra' | 'mlops' | 'quality' | 'observability' | 'ai' | 'languages';
 
 export interface TechCategory {
   name: string;
@@ -6,22 +6,27 @@ export interface TechCategory {
   tools: string[];
 }
 
-// Every tool below appears in at least one project's techStack in projects.json.
+// Tools come from projects.json techStacks, plus core data tools from coursework (Hadoop, Kafka, SQL).
 export const techCategories: TechCategory[] = [
+  {
+    name: 'Data Engineering & SQL',
+    icon: 'mlops',
+    tools: ['Apache Spark', 'PySpark', 'Delta Lake', 'Hadoop (HDFS)', 'Apache Kafka', 'SQL', 'Trino', 'MySQL', 'MinIO / S3', 'Pandas'],
+  },
+  {
+    name: 'MLOps & Data Quality',
+    icon: 'quality',
+    tools: ['MLflow', 'DVC', 'Deepchecks', 'Evidently', 'Jenkins', 'Spark MLlib'],
+  },
   {
     name: 'Infrastructure & Orchestration',
     icon: 'infra',
-    tools: ['Kubernetes', 'Docker', 'Docker Compose', 'Ansible', 'Kyverno', 'JupyterHub', 'Longhorn'],
+    tools: ['Kubernetes', 'Docker', 'Docker Compose', 'Ansible', 'Kyverno', 'JupyterHub', 'Longhorn', 'Calico', 'Git'],
   },
   {
-    name: 'MLOps & Data Engineering',
-    icon: 'mlops',
-    tools: ['Apache Spark', 'Delta Lake', 'MinIO', 'Trino', 'Apache Superset', 'Spark MLlib'],
-  },
-  {
-    name: 'Observability',
+    name: 'Observability & Reporting',
     icon: 'observability',
-    tools: ['Prometheus', 'Grafana'],
+    tools: ['Prometheus', 'Grafana', 'DCGM Exporter', 'Apache Superset'],
   },
   {
     name: 'AI & Machine Learning',
@@ -31,6 +36,6 @@ export const techCategories: TechCategory[] = [
   {
     name: 'Languages & Frameworks',
     icon: 'languages',
-    tools: ['Python', 'TypeScript', 'Java', 'FastAPI', 'Flask', 'Spring Boot', 'React', 'Next.js', 'Express.js', 'MySQL'],
+    tools: ['Python', 'TypeScript', 'Java', 'FastAPI', 'Flask', 'Spring Boot', 'React', 'Next.js', 'Express.js'],
   },
 ];

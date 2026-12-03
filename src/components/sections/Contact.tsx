@@ -3,9 +3,14 @@ import { Mail, Linkedin, Github, MapPin, Download, FileText } from 'lucide-react
 import { useState } from 'react';
 import { useMagnetic } from '../../hooks/useMagnetic';
 
-type CvVariant = 'mlops' | 'ai';
+type CvVariant = 'data' | 'mlops' | 'ai';
 
 const CV_FILES: Record<CvVariant, { file: string; filename: string; label: string }> = {
+  data: {
+    file: '/Selma_Bettaieb_Data_Engineer_CV.pdf',
+    filename: 'Selma_Bettaieb_Data_Engineer_CV.pdf',
+    label: 'Data Engineer CV',
+  },
   mlops: {
     file: '/Selma_Bettaieb_MLOps_CV.pdf',
     filename: 'Selma_Bettaieb_MLOps_CV.pdf',
@@ -23,9 +28,11 @@ export default function Contact() {
   const [downloadStatus, setDownloadStatus] = useState<{ variant: CvVariant; status: 'success' | 'error' } | null>(null);
 
   // One magnetic-hover instance per CV button - CV_FILES has a fixed, known set of keys.
+  const magneticData = useMagnetic<HTMLButtonElement>();
   const magneticMlops = useMagnetic<HTMLButtonElement>();
   const magneticAi = useMagnetic<HTMLButtonElement>();
   const magneticByVariant: Record<CvVariant, ReturnType<typeof useMagnetic<HTMLButtonElement>>> = {
+    data: magneticData,
     mlops: magneticMlops,
     ai: magneticAi,
   };
@@ -60,15 +67,15 @@ export default function Contact() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'sbettaie56@gmail.com',
-      href: 'mailto:sbettaie56@gmail.com',
+      value: 'selmabettaieb9@gmail.com',
+      href: 'mailto:selmabettaieb9@gmail.com',
       color: 'text-blue-600 hover:text-blue-700'
     },
     {
       icon: Mail,
       label: 'Alternate Email',
-      value: 'selmabettaieb9@gmail.com',
-      href: 'mailto:selmabettaieb9@gmail.com',
+      value: 'sbettaie56@gmail.com',
+      href: 'mailto:sbettaie56@gmail.com',
       color: 'text-blue-600 hover:text-blue-700'
     },
     {
@@ -144,10 +151,10 @@ export default function Contact() {
               <div className="card surface-subtle p-8">
                 <h3 className="text-heading-md mb-6">Get In Touch</h3>
                 <p className="text-body leading-relaxed mb-8">
-                  I&apos;m currently open to full-time opportunities in MLOps Engineering,
-                  with Applied AI and full-stack development as supporting strengths. I&apos;m
-                  particularly interested in roles where I can build and operate the
-                  infrastructure AI systems run on.
+                  I&apos;m currently open to Data Engineering, Machine Learning and MLOps
+                  roles. I&apos;m happiest building pipelines end to end — from ingestion
+                  and data quality to the models and infrastructure that use the data.
+                  My projects are on GitHub, and I&apos;m always happy to talk.
                 </p>
 
                 <div className="space-y-6">
@@ -220,7 +227,8 @@ export default function Contact() {
                   </p>
 
                   <div className="flex flex-wrap justify-center gap-2 mb-8 text-xs">
-                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-full font-medium">MLOps Engineer</span>
+                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-full font-medium">Data Engineering</span>
+                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 rounded-full font-medium">MLOps</span>
                     <span className="px-3 py-1 bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 rounded-full font-medium">Applied AI</span>
                     <span className="px-3 py-1 bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 rounded-full font-medium">Full-Stack Dev</span>
                     <span className="px-3 py-1 bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 rounded-full font-medium">Global Experience</span>
@@ -237,6 +245,7 @@ export default function Contact() {
                         <motion.button
                           key={variant}
                           ref={magnetic.ref}
+                          style={variant === 'data' ? { gridColumn: '1 / -1' } : undefined}
                           onMouseMove={magnetic.onMouseMove}
                           onMouseLeave={magnetic.onMouseLeave}
                           onClick={() => handleDownloadCV(variant)}

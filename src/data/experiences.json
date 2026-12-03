@@ -4,65 +4,65 @@
       "id": "des-laboratory-thesis",
       "country": "Tunisia",
       "flag": "🇹🇳",
-      "role": "End-of-Studies Thesis Intern — AI Workbench as a Service",
-      "description": "End-of-studies thesis internship at DES Laboratory (Sfax, Tunisia), building AI Workbench as a Service — an on-premises, governed Kubernetes platform that turns a shared GPU cluster into self-service infrastructure for researchers. Built the GPU admission policy layer with Kyverno, wired JupyterHub/KubeSpawner to GitLab OAuth for identity-aware notebook provisioning, set up Longhorn persistent storage, and stood up a Prometheus/Grafana/DCGM observability stack. Automated cluster deployment with Ansible.",
-      "impact": "Delivered a governed, self-service Kubernetes GPU platform as the capstone thesis project",
-      "stats": "Kubernetes Platform · Thesis Project",
-      "projects": ["Kubernetes", "Kyverno", "MLOps Platform", "GPU Infrastructure"],
+      "role": "Platform Engineer Intern (Kubernetes & GPU Infrastructure) — End-of-Studies Thesis",
+      "description": "At the DES Research Unit (Data Engineering and Semantics, Sfax), the GPU cluster was run by hand: admins set up every researcher's environment, GPUs stayed assigned even when idle, and there was no per-group access control or usage visibility. I designed and built AI Workbench as a Service, an on-premises Kubernetes platform that turns that cluster into a governed, self-service environment. A FastAPI + Ansible launcher provisions the full cluster from bare servers (Calico networking, Longhorn storage, NVIDIA GPU stack) with live-streamed deployment logs; a Flask admin dashboard manages users, research groups, notebook images and GPU compute profiles; JupyterHub with KubeSpawner launches isolated GPU notebooks on demand; GitLab CE handles OAuth login and the image registry; Kyverno admission policies block unauthorised GPU requests before scheduling; dynamic allocation returns idle GPUs to the shared pool; and Prometheus, Grafana and DCGM Exporter power a custom GPU and cluster usage dashboard.",
+      "impact": "Turned a manually run GPU cluster into a governed, self-service Kubernetes platform for research groups",
+      "stats": "DES Research Unit · 6-Month Thesis",
+      "projects": ["Kubernetes", "Ansible", "Kyverno", "JupyterHub", "GPU Infrastructure", "Observability"],
       "status": "completed",
-      "year": "Spring–Summer 2026",
+      "year": "Feb – Jul 2026",
       "videoUrl": "https://www.youtube.com/watch?v=sJ3FgZT5wu0"
     },
     {
       "id": "india-internship",
       "country": "India",
       "flag": "🇮🇳",
-      "role": "ML/AI Intern — Semantic Search",
-      "description": "Built a CPU-only semantic search system over North Indian recipes for safe ingredient discovery: Sentence Transformer embeddings stored in ChromaDB, serving 3,499 cleaned recipes (from 6,871 raw) through a Dockerized Streamlit UI with sub-second average query times (~0.4s) and no GPU required. Supports three search modes — recipe-to-ingredients, ingredient-to-recipes, and general cuisine exploration. An early prototype added local LLM generation (Ollama) on top of retrieval; that was dropped in the shipped version to keep search fast and resource-light.",
-      "impact": "Shipped a CPU-only semantic search system serving 3,499 recipes with sub-second query times",
-      "stats": "3,499 Recipes · Sub-Second Search",
+      "role": "Machine Learning Intern — CGC Jhanjeri (AIESEC Global Talent)",
+      "description": "My own initiative during the internship: an allergy-safe semantic search tool for North Indian recipes, so people with food allergies can find dishes that are safe for them. Sentence Transformer embeddings stored in ChromaDB serve 3,499 cleaned recipes (from 6,871 raw) through a Dockerized Streamlit UI, with sub-second average query times (~0.4s) and no GPU required. Supports three search modes — recipe-to-ingredients, ingredient-to-recipes, and general cuisine exploration. An early prototype added local LLM generation (Ollama) on top of retrieval; that was dropped in the shipped version to keep search fast and resource-light.",
+      "impact": "Shipped a CPU-only, allergy-safe semantic search over 3,500+ dishes with sub-second queries",
+      "stats": "3,500+ Dishes · Sub-Second Search",
       "projects": ["Semantic Search", "Sentence Transformers", "ChromaDB", "CPU-Only Deployment"],
       "status": "completed",
-      "year": "Summer 2025",
+      "year": "Jun – Aug 2025",
       "videoUrl": "https://www.youtube.com/watch?v=1OJADtgWwlY"
-    }
-  ],
-  "volunteer": [
+    },
     {
       "id": "tunisia-post",
       "country": "Tunisia",
       "flag": "🇹🇳",
-      "role": "Operations Intern",
-      "description": "Completed two cycles of internships at the Tunisian Post Office in high-volume customer service environments, assisting with documentation, logistics, and citizen-facing processes. Gave me a ground-level view of how public-sector services actually run operationally, day to day.",
-      "impact": "Gained insight into public-sector operations and citizen-facing service delivery",
-      "stats": "2 Internship Cycles",
-      "projects": ["Customer Service", "Documentation & Logistics", "Public Sector Operations"],
+      "role": "Internship Trainee — La Poste Tunisienne",
+      "description": "Assisted in evaluating and understanding how applications are deployed and how the infrastructure is set up at the Tunisian Post Office in Monastir, with hands-on exposure to lab environments, office systems and day-to-day IT operations.",
+      "impact": "First hands-on look at production IT infrastructure and operations in the public sector",
+      "stats": "IT Operations · 1 Month",
+      "projects": ["IT Operations", "Application Deployment", "Infrastructure"],
       "status": "completed",
-      "year": "Summer 2024"
-    },
+      "year": "Jul 2024"
+    }
+  ],
+  "volunteer": [
     {
       "id": "morocco-volunteer",
       "country": "Morocco",
       "flag": "🇲🇦",
-      "role": "Baby Care Center Volunteer",
+      "role": "Early-Childhood Care Volunteer — AIESEC",
       "description": "Worked closely with infants and caregivers in underserved communities. Gained exposure to early childhood health challenges and local pediatric care practices. This experience sparked a long-term interest in building tech solutions for early childhood health monitoring.",
       "impact": "Inspired development of health-focused technology solutions",
-      "stats": "Community Health Impact",
+      "stats": "AIESEC Global Volunteer",
       "projects": ["Healthcare", "Social Impact", "Child Welfare"],
       "status": "completed",
-      "year": "Summer 2023"
+      "year": "Jul – Aug 2023"
     },
     {
       "id": "aiesec-turkey",
       "country": "Turkey",
       "flag": "🇹🇷",
-      "role": "English Language Teaching Intern",
-      "description": "Designed and delivered English language courses to adult learners older than myself. Applied modern teaching methodologies to promote comprehension and engagement while building intercultural communication skills and adapting to new cultural norms. Developed leadership and curriculum planning skills in an unfamiliar educational setting.",
+      "role": "English Teacher — AIESEC",
+      "description": "Taught English to 40+ adult learners, most of them older than me. Designed and delivered the courses, applied modern teaching methods to keep comprehension and engagement high, and adapted to new cultural norms. It taught me to explain things simply and to adjust to whoever I'm working with — something I still use when explaining technical work.",
       "impact": "Enhanced cross-cultural communication skills and gained experience in educational methodology",
-      "stats": "AIESEC Global Volunteer",
+      "stats": "40+ Adult Learners · AIESEC",
       "projects": ["Teaching", "Cultural Exchange", "Leadership"],
       "status": "completed",
-      "year": "Summer 2022"
+      "year": "Aug – Oct 2022"
     }
   ]
 }

@@ -127,7 +127,7 @@ export function Navigation() {
                 onMouseLeave={magneticHireMe.onMouseLeave}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                href="mailto:sbettaie56@gmail.com"
+                href="mailto:selmabettaieb9@gmail.com"
                 className="btn btn-primary focus-ring"
               >
                 <span style={magneticHireMe.style} className="inline-block">Hire Me</span>
@@ -198,7 +198,7 @@ export function Navigation() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: navItems.length * 0.05 }}
-                    href="mailto:sbettaie56@gmail.com"
+                    href="mailto:selmabettaieb9@gmail.com"
                     className="btn btn-primary w-full justify-center"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
